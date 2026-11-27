@@ -1,9 +1,10 @@
 services:
-  # Backend API Service
+  # 1. Backend API Web Service
   - type: web
     name: aquasentry-backend
     env: python
     rootDir: backend
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
@@ -13,3 +14,21 @@ services:
         value: INFO
       - key: CORS_ORIGINS
         value: "*"
+
+  # 2. Frontend React / Vite Static Site (Completely Free on Render, No Vercel needed)
+  - type: static
+    name: aquasentry-frontend
+    rootDir: frontend
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: aquasentry-backend
+          property: url
