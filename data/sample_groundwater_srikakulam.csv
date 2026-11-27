@@ -1,0 +1,5 @@
+observation_date,well_id,water_level_mbgl,unit,data_source,notes
+2026-05-15,SKL-CGWB-DEMO-01,8.40,m bgl,CGWB Format Template (User Sample),Pre-monsoon reference sample
+2026-08-15,SKL-CGWB-DEMO-01,5.20,m bgl,CGWB Format Template (User Sample),Monsoon recharge sample
+2026-10-15,SKL-CGWB-DEMO-01,4.85,m bgl,CGWB Format Template (User Sample),Post-monsoon sample
+2026-11-10,SKL-CGWB-DEMO-01,5.60,m bgl,CGWB Format Template (User Sample),Early rabi pumping sample
