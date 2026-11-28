@@ -1,0 +1,10 @@
+{
+  "name": "aquasentry-ai-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AquaSentry AI - Dual-Mode Rural Water Intelligence Platform",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node -e \"console.log('Static site build complete')\""
+  }
+}
