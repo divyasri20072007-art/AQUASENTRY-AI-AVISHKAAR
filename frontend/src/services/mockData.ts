@@ -349,33 +349,114 @@ export function getMockDataSources(): any {
   return {
     sources: [
       {
+        id: 1,
         name: 'Open-Meteo Weather API',
-        type: 'Real-Time & Historical Weather',
+        category: 'weather',
         status: 'OPERATIONAL',
         latency_ms: 124,
         records_stored: 2480,
         last_sync: new Date().toISOString(),
+        provider_url: 'https://open-meteo.com/',
+        description:
+          'High-resolution precipitation and temperature forecast reanalysis engine. Provides 16-day numerical forecasts and daily historical telemetry.',
+        sample_filename: 'srikakulam_rainfall_openmeteo.csv',
+        sample_csv:
+          'observation_date,rainfall_mm,temperature_max_c\n2026-11-12,0.0,32.5\n2026-11-13,4.2,31.8\n2026-11-14,11.6,30.4\n2026-11-15,0.0,32.1\n2026-11-16,0.0,33.0\n2026-11-17,2.4,32.2\n2026-11-18,0.0,33.4',
+        columns: ['Observation Date', 'Rainfall (mm)', 'Max Temp (°C)', 'Condition'],
+        preview_rows: [
+          { observation_date: '2026-11-12', rainfall: '0.0 mm', temp: '32.5 °C', note: 'Clear / Dry' },
+          { observation_date: '2026-11-13', rainfall: '4.2 mm', temp: '31.8 °C', note: 'Light Showers' },
+          { observation_date: '2026-11-14', rainfall: '11.6 mm', temp: '30.4 °C', note: 'Moderate Rainfall' },
+          { observation_date: '2026-11-15', rainfall: '0.0 mm', temp: '32.1 °C', note: 'Clear Skies' },
+          { observation_date: '2026-11-16', rainfall: '0.0 mm', temp: '33.0 °C', note: 'Clear / Warm' },
+          { observation_date: '2026-11-17', rainfall: '2.4 mm', temp: '32.2 °C', note: 'Scattered Showers' },
+          { observation_date: '2026-11-18', rainfall: '0.0 mm', temp: '33.4 °C', note: 'Warm Autumn Day' },
+        ],
       },
       {
+        id: 2,
         name: 'Central Ground Water Board (CGWB)',
-        type: 'Groundwater Levels (m bgl)',
+        category: 'groundwater',
         status: 'MONITORED_TELEMETRY',
+        latency_ms: 180,
         records_stored: 412,
         last_sync: new Date().toISOString(),
+        provider_url: 'https://cgwb.gov.in/',
+        description:
+          'Official national groundwater monitoring wells, telemetry stations, and depth-to-water levels (m bgl) published by the Ministry of Jal Shakti.',
+        sample_filename: 'srikakulam_groundwater_cgwb.csv',
+        sample_csv:
+          'observation_date,well_id,water_level_mbgl,unit,data_source,notes\n2026-05-15,SKL-CGWB-01,8.40,m bgl,CGWB Official Telemetry,Pre-monsoon baseline\n2026-08-15,SKL-CGWB-01,5.20,m bgl,CGWB Official Telemetry,Monsoon aquifer recharge\n2026-10-15,SKL-CGWB-01,4.85,m bgl,CGWB Official Telemetry,Post-monsoon peak storage\n2026-11-10,SKL-CGWB-01,5.60,m bgl,CGWB Official Telemetry,Early rabi irrigation extraction',
+        columns: ['Observation Date', 'Well Identifier', 'Depth (m bgl)', 'Season / Phase', 'Telemetry Status'],
+        preview_rows: [
+          { observation_date: '2026-05-15', well_id: 'SKL-CGWB-01', depth: '8.40 m bgl', season: 'Pre-Monsoon', status: 'Moderate Depletion' },
+          { observation_date: '2026-08-15', well_id: 'SKL-CGWB-01', depth: '5.20 m bgl', season: 'Monsoon', status: 'Recharged (+3.20m)' },
+          { observation_date: '2026-10-15', well_id: 'SKL-CGWB-01', depth: '4.85 m bgl', season: 'Post-Monsoon', status: 'Peak Water Table' },
+          { observation_date: '2026-11-10', well_id: 'SKL-CGWB-01', depth: '5.60 m bgl', season: 'Early Rabi', status: 'Active Monitoring' },
+        ],
       },
       {
-        name: 'Local Government Directory (LGD)',
-        type: 'Village Administrative Spatial Boundaries',
-        status: 'VERIFIED',
-        records_stored: 4,
-        last_sync: new Date().toISOString(),
-      },
-      {
+        id: 3,
         name: 'AquaLocate Hydrogeological Heuristic Engine',
-        type: 'Underground Potential Surface Mapping',
+        category: 'geospatial',
         status: 'READY',
+        latency_ms: 95,
         records_stored: 18,
         last_sync: new Date().toISOString(),
+        provider_url: 'https://gsi.gov.in/',
+        description:
+          'Multi-criteria hydrogeological heuristic engine synthesizing surface lithology, regional NW-SE lineaments, slope, and drainage density.',
+        sample_filename: 'aqualocate_hydrogeological_zones.csv',
+        sample_csv:
+          'zone_id,zone_name,latitude,longitude,formation,mean_gwp_score,potential_category\nZONE-A,Alikam Fracture Valley,18.3325,83.8715,Weathered Khondalite,78.2,High Potential\nZONE-B,Nagavali Alluvial Terrace,18.3340,83.8730,Alluvial Sand and Gneiss,62.0,Moderate Potential\nZONE-C,Kallepalle Coastal Ridge,18.2545,83.9215,Coastal Marine Sediments,44.5,Low Potential',
+        columns: ['Zone ID', 'Target Hydrogeology', 'Coordinates', 'Lithology Formation', 'GWP Score', 'Potential Tier'],
+        preview_rows: [
+          { zone_id: 'ZONE-A', zone_name: 'Alikam Fracture Valley', coords: '18.3325°N, 83.8715°E', formation: 'Weathered Khondalite', score: '78.2 / 100', tier: 'High Potential' },
+          { zone_id: 'ZONE-B', zone_name: 'Nagavali Alluvial Terrace', coords: '18.3340°N, 83.8730°E', formation: 'Alluvial Sand & Gneiss', score: '62.0 / 100', tier: 'Moderate Potential' },
+          { zone_id: 'ZONE-C', zone_name: 'Kallepalle Coastal Ridge', coords: '18.2545°N, 83.9215°E', formation: 'Coastal Marine Sediments', score: '44.5 / 100', tier: 'Low Potential' },
+        ],
+      },
+      {
+        id: 4,
+        name: 'Local Government Directory (LGD)',
+        category: 'administrative',
+        status: 'VERIFIED',
+        latency_ms: 45,
+        records_stored: 4,
+        last_sync: new Date().toISOString(),
+        provider_url: 'https://lgd.gov.in/',
+        description:
+          'Authoritative Ministry of Panchayati Raj standard codes, administrative habitations, and gram panchayat GIS spatial boundaries.',
+        sample_filename: 'srikakulam_lgd_panchayats.csv',
+        sample_csv:
+          'lgd_code,panchayat_name,mandal,district,state,status\n581538,Alikam,Srikakulam,Srikakulam,Andhra Pradesh,Verified Official\n581549,Kallepalle,Srikakulam,Srikakulam,Andhra Pradesh,Verified Official\n581530,Naira,Srikakulam,Srikakulam,Andhra Pradesh,Verified Official\n580922,Tekkali,Tekkali,Srikakulam,Andhra Pradesh,Verified Official',
+        columns: ['LGD Code', 'Panchayat Name', 'Mandal', 'District', 'State', 'Status'],
+        preview_rows: [
+          { lgd: '581538', name: 'Alikam', mandal: 'Srikakulam', district: 'Srikakulam', state: 'Andhra Pradesh', status: 'Verified Official' },
+          { lgd: '581549', name: 'Kallepalle', mandal: 'Srikakulam', district: 'Srikakulam', state: 'Andhra Pradesh', status: 'Verified Official' },
+          { lgd: '581530', name: 'Naira', mandal: 'Srikakulam', district: 'Srikakulam', state: 'Andhra Pradesh', status: 'Verified Official' },
+          { lgd: '580922', name: 'Tekkali', mandal: 'Tekkali', district: 'Srikakulam', state: 'Andhra Pradesh', status: 'Verified Official' },
+        ],
+      },
+      {
+        id: 5,
+        name: 'India-WRIS Water Resources Information System',
+        category: 'hydrology',
+        status: 'OPERATIONAL',
+        latency_ms: 210,
+        records_stored: 68,
+        last_sync: new Date().toISOString(),
+        provider_url: 'https://indiawris.gov.in/',
+        description:
+          'National portal for surface storage reservoirs, river basin discharge telemetry, and telemetry data from NWIC.',
+        sample_filename: 'india_wris_nagavali_telemetry.csv',
+        sample_csv:
+          'station_id,river_basin,discharge_cumecs,water_level_m,status\nWRIS-NGV-01,Nagavali Basin,14.8,24.2,Normal Flow\nWRIS-VMS-02,Vamsadhara Basin,22.1,31.5,Normal Flow',
+        columns: ['Station ID', 'River Basin', 'Discharge (cumecs)', 'Water Level (m)', 'Status'],
+        preview_rows: [
+          { station: 'WRIS-NGV-01', basin: 'Nagavali Basin', discharge: '14.8 cumecs', level: '24.2 m', status: 'Normal Flow' },
+          { station: 'WRIS-VMS-02', basin: 'Vamsadhara Basin', discharge: '22.1 cumecs', level: '31.5 m', status: 'Normal Flow' },
+        ],
       },
     ],
     sync_summary: {
