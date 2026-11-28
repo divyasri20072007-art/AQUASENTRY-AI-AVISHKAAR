@@ -18,7 +18,12 @@ interface VillageMapProps {
 const MapViewController: React.FC<{ center: [number, number]; zoom: number }> = ({ center, zoom }) => {
   const map = useMap();
   React.useEffect(() => {
-    map.flyTo(center, zoom, { duration: 1.2 });
+    map.invalidateSize();
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+      map.flyTo(center, zoom, { duration: 0.8 });
+    }, 150);
+    return () => clearTimeout(timer);
   }, [center, zoom, map]);
   return null;
 };
@@ -58,7 +63,7 @@ function createPulsingMarker(isSelected: boolean, isDemo: boolean) {
 const TILE_LAYERS = {
   osm: {
     name: 'OpenStreetMap (Standard)',
-    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19,
   },
@@ -74,7 +79,7 @@ export const VillageMap: React.FC<VillageMapProps> = ({
   villages,
   selectedVillageId,
   onSelectVillage,
-  heightClass = 'h-80',
+  heightClass = 'h-[300px]',
   showFilters = true,
 }) => {
   const { isDark } = useTheme();
@@ -84,12 +89,14 @@ export const VillageMap: React.FC<VillageMapProps> = ({
   const SRIKAKULAM_CENTER: [number, number] = [18.2949, 83.8938];
 
   const selected = villages.find((v) => v.id === selectedVillageId);
-  const targetCenter: [number, number] = selected
-    ? [selected.location.latitude, selected.location.longitude]
-    : SRIKAKULAM_CENTER;
+  const targetCenter: [number, number] =
+    selected && selected.location?.latitude && selected.location?.longitude
+      ? [selected.location.latitude, selected.location.longitude]
+      : SRIKAKULAM_CENTER;
 
   // Filter villages based on active chip
   const filteredVillages = villages.filter((v) => {
+    if (!v || !v.location) return false;
     if (filterType === 'real') return !v.is_demo_scenario;
     if (filterType === 'demo') return v.is_demo_scenario;
     return true;
@@ -98,7 +105,7 @@ export const VillageMap: React.FC<VillageMapProps> = ({
   const selectedLayer = TILE_LAYERS[activeLayer];
 
   return (
-    <div className="space-y-2 w-full">
+    <div className="space-y-2 w-full flex flex-col h-full min-h-[300px]">
       {/* Map Control Bar (Filters, Re-center, Layer Switcher) */}
       {showFilters && (
         <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
@@ -163,15 +170,17 @@ export const VillageMap: React.FC<VillageMapProps> = ({
 
       {/* Main Map Container */}
       <div
-        className={`w-full ${heightClass} rounded-2xl overflow-hidden border border-slate-200/80 dark:border-cyan-900/50 bg-[#071827] shadow-inner relative transition-colors ${
+        className={`w-full ${heightClass} min-h-[280px] rounded-2xl overflow-hidden border border-slate-200/80 dark:border-cyan-900/50 bg-[#071827] shadow-inner relative transition-colors ${
           isDark ? 'aquasentry-dark-tiles' : ''
         }`}
+        style={{ minHeight: '280px', height: heightClass && heightClass !== 'h-full' ? undefined : '300px' }}
       >
         <MapContainer
           center={targetCenter}
           zoom={10}
           scrollWheelZoom={true}
           className="h-full w-full"
+          style={{ height: '100%', minHeight: '280px', width: '100%' }}
         >
           <MapViewController center={targetCenter} zoom={selected ? 12 : 10} />
 

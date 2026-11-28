@@ -481,12 +481,12 @@ export const DashboardPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex-1 min-h-[260px]">
+          <div className="w-full min-h-[300px] h-[300px]">
             <VillageMap
               villages={villages}
               selectedVillageId={selectedVillageId}
               onSelectVillage={selectVillage}
-              heightClass="h-full"
+              heightClass="h-[300px]"
               showFilters={true}
             />
           </div>
