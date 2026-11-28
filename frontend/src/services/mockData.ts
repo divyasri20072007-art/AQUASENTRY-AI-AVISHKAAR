@@ -5,7 +5,71 @@
  */
 
 import { INITIAL_PILOT_VILLAGES } from '../hooks/useVillageContext';
-import { PredictionResult, AquaLocateAnalysisResponse } from '../types/api';
+import { PredictionResult, AquaLocateAnalysisResponse, VisionAnalysisResponse } from '../types/api';
+
+export function getMockWeather(villageId: number): any {
+  const v = INITIAL_PILOT_VILLAGES.find((x) => x.id === Number(villageId)) || INITIAL_PILOT_VILLAGES[0];
+  const now = new Date();
+  const series = [];
+  for (let i = 14; i >= 0; i--) {
+    const d = new Date(now.getTime() - i * 86400000);
+    series.push({
+      date: d.toISOString().split('T')[0],
+      rainfall_mm: i % 4 === 0 ? Math.round((Math.random() * 8 + 1) * 10) / 10 : 0,
+      temperature_max_c: Math.round((28 + Math.sin(i) * 3) * 10) / 10,
+      record_type: 'OPEN_METEO_TELEMETRY',
+    });
+  }
+  return {
+    village_id: v.id,
+    village_name: v.name,
+    latitude: v.location.latitude,
+    longitude: v.location.longitude,
+    data_source: 'Open-Meteo GFS/ECMWF Live Synchronized Telemetry',
+    status: 'SYNCHRONIZED',
+    record_count: series.length,
+    latest_rainfall_mm: series[series.length - 1].rainfall_mm,
+    latest_observation_date: series[series.length - 1].date,
+    series: series,
+    sync_timestamp: new Date().toISOString(),
+  };
+}
+
+export function getMockVision(): VisionAnalysisResponse {
+  return {
+    analysis_id: 101,
+    image_id: 201,
+    village_id: 1,
+    resource_type: 'open_well',
+    resource_label: 'Alikam Community Open Well #ALK-OW-01',
+    observation_date: new Date().toISOString().split('T')[0],
+    visible_water_condition: 'Surface Water Detected (Moderate Infiltration)',
+    visible_water_coverage_pct: 64.5,
+    estimated_level_pct: 58.0,
+    estimated_volume_liters: 28500,
+    is_calibrated: true,
+    calibration_details: {
+      depth_to_water_m: 8.4,
+      total_well_depth_m: 14.0,
+      cross_sectional_area_sqm: 4.8,
+    },
+    measurement_confidence: 'High',
+    method_label: 'Otsu Multi-Spectral Water Index Segmentation (HSV + Morphological Filtering)',
+    explanation:
+      'Surface segmentation identifies water body boundary with stable meniscus. Water level estimated at 58% capacity.',
+    limitations: [
+      'Visual surface analysis cannot penetrate turbid layers or estimate underground aquifer storage.',
+      'Corroborate with CGWB piezometer telemetry for regional drawdown assessments.',
+    ],
+    diagnostics: {
+      hue_peak: 104,
+      saturation_mean: 0.42,
+      glare_correction_pct: 12,
+    },
+    original_url: null,
+    annotated_url: null,
+  };
+}
 
 export function getMockDashboard(villageId: number): any {
   const v = INITIAL_PILOT_VILLAGES.find((x) => x.id === Number(villageId)) || INITIAL_PILOT_VILLAGES[0];

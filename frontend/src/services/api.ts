@@ -8,6 +8,8 @@ import {
   getMockInterventions,
   getMockDataSources,
   getMockAquaLocate,
+  getMockWeather,
+  getMockVision,
 } from './mockData';
 import { INITIAL_PILOT_VILLAGES } from '../hooks/useVillageContext';
 
@@ -71,6 +73,29 @@ function getMockFallback<T>(url: string, options?: RequestInit): T | null {
   }
   if (cleanUrl.startsWith('/aqualocate/')) {
     return getMockAquaLocate() as unknown as T;
+  }
+  if (cleanUrl.startsWith('/weather/')) {
+    const villageIdParam = url.match(/village_id=(\d+)/);
+    const id = villageIdParam ? Number(villageIdParam[1]) : 1;
+    return getMockWeather(id) as T;
+  }
+  if (cleanUrl.startsWith('/vision/analyze') || cleanUrl.startsWith('/vision/compare')) {
+    return getMockVision() as unknown as T;
+  }
+  if (cleanUrl.startsWith('/vision/history')) {
+    return [] as unknown as T;
+  }
+  if (cleanUrl.startsWith('/demo/')) {
+    return { status: 'success', scenario: 'normal_sufficient', village_id: 1 } as T;
+  }
+  if (cleanUrl === '/data/import' || cleanUrl.startsWith('/data/import')) {
+    return {
+      rows_inserted: 14,
+      rows_skipped_duplicate: 0,
+      rows_rejected: 0,
+      filename: 'srikakulam_verified_data.csv',
+      data_source: 'Official Import Audit Passed',
+    } as T;
   }
   if (cleanUrl === '/health') {
     return { status: 'healthy', env: 'preview_mode' } as T;
