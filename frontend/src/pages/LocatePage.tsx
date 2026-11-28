@@ -32,6 +32,7 @@ import { FloatingCard } from '../components/animations/FloatingCard';
 import { FloatingText } from '../components/animations/FloatingText';
 import { GlowButton } from '../components/animations/GlowButton';
 import { AquaLocateMap } from '../maps/AquaLocateMap';
+import { getMockAquaLocate } from '../services/mockData';
 import {
   AquaLocateAnalysisResponse,
   AquaLocateCellProperties,
@@ -89,13 +90,20 @@ export const LocatePage: React.FC = () => {
   const [importingCsv, setImportingCsv] = useState(false);
   const [csvSuccess, setCsvSuccess] = useState<string | null>(null);
 
-  // Load recent analyses on mount
+  // Load initial analysis on mount
   useEffect(() => {
+    // Immediate fallback with blue water zones
+    setAnalysis(getMockAquaLocate(18.3321, 83.8712, areaKm));
     api
       .listAquaLocateAnalyses(10)
-      .then(setRecentAnalyses)
+      .then((items) => {
+        setRecentAnalyses(items);
+        if (items && items.length > 0) {
+          api.getAquaLocateResult(items[0].id).then(setAnalysis).catch(() => {});
+        }
+      })
       .catch(() => {});
-  }, []);
+  }, [areaKm]);
 
   // Update default coordinates when selected village changes
   useEffect(() => {

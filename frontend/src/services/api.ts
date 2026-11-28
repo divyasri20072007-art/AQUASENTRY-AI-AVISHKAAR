@@ -72,7 +72,20 @@ function getMockFallback<T>(url: string, options?: RequestInit): T | null {
     return getMockDataSources() as T;
   }
   if (cleanUrl.startsWith('/aqualocate/')) {
-    return getMockAquaLocate() as unknown as T;
+    let lat = 18.3321;
+    let lon = 83.8712;
+    let areaKm = 1.0;
+    try {
+      if (options?.body instanceof FormData) {
+        const bLat = options.body.get('latitude');
+        const bLon = options.body.get('longitude');
+        const bArea = options.body.get('area_km');
+        if (bLat) lat = parseFloat(bLat as string) || 18.3321;
+        if (bLon) lon = parseFloat(bLon as string) || 83.8712;
+        if (bArea) areaKm = parseFloat(bArea as string) || 1.0;
+      }
+    } catch {}
+    return getMockAquaLocate(lat, lon, areaKm) as unknown as T;
   }
   if (cleanUrl.startsWith('/weather/')) {
     const villageIdParam = url.match(/village_id=(\d+)/);

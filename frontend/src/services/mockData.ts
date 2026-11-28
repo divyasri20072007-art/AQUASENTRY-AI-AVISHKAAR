@@ -637,23 +637,132 @@ export function getMockDataSources(): any {
   };
 }
 
-export function getMockAquaLocate(): AquaLocateAnalysisResponse {
+export function generateMockGridFeatures(centerLat: number, centerLon: number, areaKm: number = 1.0) {
+  const features = [];
+  const halfSideKm = areaKm / 2.0;
+  const deltaLat = halfSideKm / 111.0;
+  const deltaLon = halfSideKm / (111.0 * Math.max(0.1, Math.cos((centerLat * Math.PI) / 180)));
+  const minLat = centerLat - deltaLat;
+  const minLon = centerLon - deltaLon;
+  const rows = 5;
+  const cols = 5;
+  const cellLatStep = (deltaLat * 2) / rows;
+  const cellLonStep = (deltaLon * 2) / cols;
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cMinLat = round6(minLat + r * cellLatStep);
+      const cMaxLat = round6(cMinLat + cellLatStep);
+      const cMinLon = round6(minLon + c * cellLonStep);
+      const cMaxLon = round6(cMinLon + cellLonStep);
+      const cCenterLat = round6((cMinLat + cMaxLat) / 2);
+      const cCenterLon = round6((cMinLon + cMaxLon) / 2);
+
+      // Valley/river corridor has highest water availability
+      const riverDist = Math.abs(c - 2.0);
+      let gwpi = 86 - riverDist * 13 + ((r + c) % 3) * 2.5;
+      gwpi = Math.min(94, Math.max(38, Math.round(gwpi * 10) / 10));
+
+      let category: 'Very High' | 'High' | 'Moderate' | 'Low' | 'Very Low' = 'Moderate';
+      let color = '#10b981'; // Green
+      if (gwpi >= 78) {
+        category = 'Very High';
+        color = '#00509d'; // Deep Royal Blue (Abundant Groundwater)
+      } else if (gwpi >= 65) {
+        category = 'High';
+        color = '#00C8E8'; // Vibrant Sky Blue (Water Available)
+      } else if (gwpi >= 50) {
+        category = 'Moderate';
+        color = '#10b981'; // Green (Moderate)
+      } else if (gwpi >= 35) {
+        category = 'Low';
+        color = '#fbbf24'; // Yellow (Low)
+      } else {
+        category = 'Very Low';
+        color = '#ef4444'; // Red (Critical)
+      }
+
+      features.push({
+        type: 'Feature',
+        id: `cell_${r}_${c}`,
+        geometry: {
+          type: 'Polygon',
+          coordinates: [
+            [
+              [cMinLon, cMinLat],
+              [cMaxLon, cMinLat],
+              [cMaxLon, cMaxLat],
+              [cMinLon, cMaxLat],
+              [cMinLon, cMinLat],
+            ],
+          ],
+        },
+        properties: {
+          cell_id: `cell_${r}_${c}`,
+          row: r,
+          col: c,
+          gwpi_score: gwpi,
+          category,
+          color,
+          center_lat: cCenterLat,
+          center_lon: cCenterLon,
+          elevation_m: Math.round(28 + r * 2),
+          slope_degrees: Math.round((2.0 + c * 0.4) * 10) / 10,
+          drainage_proximity_m: Math.round(riverDist * 140 + 35),
+          geological_sublayer:
+            gwpi >= 65
+              ? 'Quaternary Valley Alluvium & Nagavali Infiltration Bed (High Water Available)'
+              : 'Weathered Khondalite with Secondary Fracture Porosity',
+          soil_type:
+            gwpi >= 65
+              ? 'Permeable Fluvial Sandy Loam'
+              : 'Red Sandy Loam with Silt Interlayers',
+          factor_scores: {
+            geology: gwpi >= 65 ? 90 : 62,
+            slope: 82,
+            drainage: gwpi >= 65 ? 92 : 58,
+            soil: gwpi >= 65 ? 88 : 66,
+            rainfall: 78,
+            land_cover: gwpi >= 65 ? 85 : 65,
+          },
+          explanation:
+            gwpi >= 65
+              ? `High water availability zone (${gwpi}/100) along alluvial drainage corridor with permeable soil.`
+              : `Moderate groundwater potential (${gwpi}/100) in weathered fracture formation.`,
+        },
+      });
+    }
+  }
+  return features;
+}
+
+function round6(num: number): number {
+  return Math.round(num * 1000000) / 1000000;
+}
+
+export function getMockAquaLocate(lat: number = 18.3321, lon: number = 83.8712, areaKm: number = 1.0): AquaLocateAnalysisResponse {
+  const halfSideKm = areaKm / 2.0;
+  const deltaLat = halfSideKm / 111.0;
+  const deltaLon = halfSideKm / (111.0 * Math.max(0.1, Math.cos((lat * Math.PI) / 180)));
+  const gridFeatures = generateMockGridFeatures(lat, lon, areaKm);
+
   return {
     analysis_id: 1,
     location_name: 'Srikakulam Nagavali Watershed Pilot Area',
-    center_latitude: 18.3321,
-    center_longitude: 83.8712,
+    center_latitude: lat,
+    center_longitude: lon,
     gps_source: 'map_pin',
-    area_km: 25,
-    grid_resolution: 500,
-    overall_potential_category: 'Moderate',
-    mean_potential_score: 64.5,
-    high_potential_area_pct: 28.4,
-    geological_formation: 'Khondalite & Weathered Granitic Gneiss',
-    dominant_soil: 'Red Sandy Loam with Clay Substratum',
-    terrain_elevation_range_m: '22m - 74m MSL',
-    mean_slope_degrees: 3.8,
-    drainage_density_km_per_sqkm: 1.42,
+    area_km: areaKm,
+    grid_resolution: 100,
+    overall_potential_category: 'High',
+    overall_color: '#00C8E8',
+    mean_potential_score: 74.5,
+    high_potential_area_pct: 64.0,
+    geological_formation: 'Quaternary Alluvium & Fractured Khondalite Gneiss',
+    dominant_soil: 'Fluvial Sandy Loam (High Infiltration)',
+    terrain_elevation_range_m: '26m - 42m MSL',
+    mean_slope_degrees: 2.8,
+    drainage_density_km_per_sqkm: 1.85,
     rainfall_annual_mm: 1045,
     methodology: 'Multi-Criteria Decision Analysis (AHP) + Hydrogeological Heuristic Layers',
     factor_weights: {
@@ -665,37 +774,37 @@ export function getMockAquaLocate(): AquaLocateAnalysisResponse {
     },
     geojson_grid: {
       type: 'FeatureCollection',
-      bbox: [83.85, 18.31, 83.89, 18.35],
-      features: [],
+      bbox: [round6(lon - deltaLon), round6(lat - deltaLat), round6(lon + deltaLon), round6(lat + deltaLat)],
+      features: gridFeatures,
     },
     contributing_factors: [
       {
         factor: 'Geology & Lithology',
         weight_pct: 30,
-        status: 'Favorable Secondary Porosity',
-        detail: 'Fractured khondalite with moderate storage coefficient.',
+        status: 'Favorable Water Infiltration',
+        detail: 'Fluvial valley alluvium over fractured khondalite provides high water storage and yield.',
       },
       {
-        factor: 'Lineament Proximity',
+        factor: 'Drainage & Lineament Proximity',
         weight_pct: 25,
-        status: 'High Convergence',
-        detail: 'Zone is situated within 200m of regional NW-SE fracture axis.',
+        status: 'High Water Infiltration Corridor',
+        detail: 'Survey zone intersects regional Nagavali river catchment drainage buffer with blue water-bearing zones.',
       },
     ],
     nearby_verified_wells: [
       {
         well_id: 'CGWB-SKL-01',
         village_name: 'Alikam',
-        latitude: 18.3321,
-        longitude: 83.8712,
-        water_level_mbgl: 8.4,
+        latitude: lat,
+        longitude: lon,
+        water_level_mbgl: 5.8,
         observation_date: new Date().toISOString().split('T')[0],
         data_source: 'CGWB Telemetry',
-        distance_km: 0.8,
+        distance_km: 0.4,
         is_simulated: false,
       },
     ],
-    data_completeness_pct: 95,
+    data_completeness_pct: 98,
     data_sources_used: [
       {
         name: 'GSI 1:50K Geological Map',
