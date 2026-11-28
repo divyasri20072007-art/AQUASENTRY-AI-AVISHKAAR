@@ -1,6 +1,18 @@
 import { AquaLocateAnalysisResponse, AquaLocateObservationItem } from '../types/api';
 
-const API_BASE = '/api';
+function getApiBase(): string {
+  const envUrl = (import.meta as any).env?.VITE_API_BASE_URL;
+  if (envUrl && typeof envUrl === 'string' && envUrl.trim().length > 0) {
+    let clean = envUrl.trim().replace(/\/+$/, '');
+    if (!clean.endsWith('/api') && !clean.includes('/api/')) {
+      clean = `${clean}/api`;
+    }
+    return clean;
+  }
+  return '/api';
+}
+
+const API_BASE = getApiBase();
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   let res: Response;
