@@ -107,6 +107,7 @@ export interface ContributingFactor {
 }
 
 export interface PredictionResult {
+  status?: string;
   prediction_id: number;
   village_id: number;
   village_name: string;

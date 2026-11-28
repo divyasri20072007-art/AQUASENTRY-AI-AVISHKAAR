@@ -51,7 +51,7 @@ export const PredictPage: React.FC = () => {
     api
       .getLatestPrediction(selectedVillageId)
       .then((res) => {
-        if (res.status === 'AVAILABLE') {
+        if (res && (res.status === 'AVAILABLE' || res.prediction_id)) {
           setResult(res);
         } else {
           setResult(null);
