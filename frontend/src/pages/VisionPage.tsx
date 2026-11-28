@@ -86,6 +86,24 @@ export const VisionPage: React.FC = () => {
     }
   };
 
+  const handleSelectSample = async (sampleType: 'tank' | 'well') => {
+    setError(null);
+    const imageUrl = sampleType === 'tank' ? WATER_IMAGES.waterTank : WATER_IMAGES.openWell;
+    setPreviewUrl(imageUrl);
+    setResourceType(sampleType === 'tank' ? 'water_tank' : 'open_well');
+    setResourceLabel(sampleType === 'tank' ? 'Alikam Panchayat Overhead Tank' : 'Alikam Community Well');
+    try {
+      const res = await fetch(imageUrl);
+      const blob = await res.blob();
+      const sampleFile = new File([blob], `${sampleType}_sample.jpg`, { type: 'image/jpeg' });
+      setFile(sampleFile);
+    } catch {
+      const dummyBlob = new Blob(['sample-water-resource-image'], { type: 'image/jpeg' });
+      const sampleFile = new File([dummyBlob], `${sampleType}_sample.jpg`, { type: 'image/jpeg' });
+      setFile(sampleFile);
+    }
+  };
+
   const handleAnalyze = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!file) {
@@ -183,12 +201,12 @@ export const VisionPage: React.FC = () => {
             </h3>
 
             {/* Interactive Drag & Drop Area with Floating Icon */}
-            <div
+            <label
               onDragEnter={handleDrag}
               onDragLeave={handleDrag}
               onDragOver={handleDrag}
               onDrop={handleDrop}
-              className={`relative border-2 border-dashed rounded-3xl p-6 text-center cursor-pointer transition-all duration-300 ${
+              className={`relative block border-2 border-dashed rounded-3xl p-6 text-center cursor-pointer transition-all duration-300 ${
                 dragActive
                   ? 'border-[#00C8E8] bg-cyan-500/15 scale-[1.02] shadow-[0_0_25px_rgba(0,200,232,0.3)]'
                   : 'border-slate-300 dark:border-cyan-900/40 hover:border-[#00C8E8] bg-slate-50/70 dark:bg-[#071827]/60 hover:shadow-md'
@@ -197,16 +215,37 @@ export const VisionPage: React.FC = () => {
               <input
                 type="file"
                 accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-                className="absolute inset-0 opacity-0 cursor-pointer"
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
                 onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
               />
-              <Upload className="h-9 w-9 text-[#00C8E8] mx-auto mb-2 animate-float-text" />
-              <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-[#F1F7FC]">
-                {file ? file.name : 'Drag & drop photo or click to browse'}
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-[#A7BACB] mt-1">
-                Supports JPG, JPEG, PNG · Max 10 MB · Min 120×120 px
-              </p>
+              <div className="relative z-10 pointer-events-none">
+                <Upload className="h-9 w-9 text-[#00C8E8] mx-auto mb-2 animate-float-text" />
+                <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-[#F1F7FC]">
+                  {file ? file.name : 'Click to choose image or drag & drop photograph'}
+                </p>
+                <p className="text-[11px] text-slate-500 dark:text-[#A7BACB] mt-1">
+                  Supports JPG, JPEG, PNG · Max 10 MB · Click anywhere to browse files
+                </p>
+              </div>
+            </label>
+
+            {/* 1-Click Fast Sample Photo Selector */}
+            <div className="flex items-center gap-2 pt-1 text-xs">
+              <span className="text-[11px] text-slate-500 dark:text-[#A7BACB] font-bold">Or try sample:</span>
+              <button
+                type="button"
+                onClick={() => handleSelectSample('tank')}
+                className="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-[#00C8E8] border border-cyan-400/30 text-[11px] font-bold hover:bg-cyan-500/20 cursor-pointer transition"
+              >
+                💧 Overhead Tank
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectSample('well')}
+                className="px-2.5 py-1 rounded-lg bg-teal-500/10 text-teal-400 border border-teal-400/30 text-[11px] font-bold hover:bg-teal-500/20 cursor-pointer transition"
+              >
+                🌊 Community Well
+              </button>
             </div>
 
             {previewUrl && (

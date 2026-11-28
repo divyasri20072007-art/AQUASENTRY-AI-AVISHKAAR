@@ -123,6 +123,23 @@ export const LocatePage: React.FC = () => {
     setError(null);
   };
 
+  const handleSelectSampleLandscape = async () => {
+    setError(null);
+    const imageUrl = WATER_IMAGES.agriculturalField;
+    setPhotoPreview(imageUrl);
+    setLandscapeType('Agricultural Fields');
+    try {
+      const res = await fetch(imageUrl);
+      const blob = await res.blob();
+      const sampleFile = new File([blob], 'srikakulam_survey_landscape.jpg', { type: 'image/jpeg' });
+      setPhotoFile(sampleFile);
+    } catch {
+      const dummyBlob = new Blob(['sample-landscape'], { type: 'image/jpeg' });
+      const sampleFile = new File([dummyBlob], 'srikakulam_survey_landscape.jpg', { type: 'image/jpeg' });
+      setPhotoFile(sampleFile);
+    }
+  };
+
   // Run AquaLocate Analysis
   const handleAnalyze = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -284,8 +301,14 @@ export const LocatePage: React.FC = () => {
 
             {/* Drag & Drop Upload Zone */}
             <div className="relative rounded-2xl border-2 border-dashed border-slate-300 dark:border-cyan-900/60 bg-white/50 dark:bg-[#071827]/50 p-4 text-center hover:border-cyan-400/60 transition-colors">
+              <input
+                type="file"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                onChange={handlePhotoSelect}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
+              />
               {photoPreview ? (
-                <div className="space-y-3">
+                <div className="space-y-3 relative z-10 pointer-events-none">
                   <div className="relative h-44 w-full rounded-xl overflow-hidden border border-slate-200 dark:border-cyan-950">
                     <img src={photoPreview} alt="Uploaded site preview" className="w-full h-full object-cover" />
                     {gpsExtracted !== null && (
@@ -301,27 +324,37 @@ export const LocatePage: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <label className="inline-block text-xs font-bold text-sky-600 dark:text-[#00C8E8] hover:underline cursor-pointer">
-                    Change Photograph
-                    <input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onChange={handlePhotoSelect} className="hidden" />
-                  </label>
+                  <span className="inline-block text-xs font-bold text-sky-600 dark:text-[#00C8E8] pointer-events-auto">
+                    Click anywhere to change photograph
+                  </span>
                 </div>
               ) : (
-                <label className="flex flex-col items-center justify-center py-6 cursor-pointer space-y-2">
+                <div className="flex flex-col items-center justify-center py-6 space-y-2 relative z-10 pointer-events-none">
                   <div className="h-12 w-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-[#00C8E8] animate-bounce">
                     <Upload className="h-6 w-6" />
                   </div>
                   <div>
                     <span className="text-xs font-bold text-slate-800 dark:text-[#F1F7FC] block">
-                      Upload photo of any landscape
+                      Click to choose photo or drag &amp; drop
                     </span>
                     <span className="text-[11px] text-slate-500 dark:text-[#A7BACB]">
                       Roads, fields, forests, villages, rocky terrain (JPG, PNG)
                     </span>
                   </div>
-                  <input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onChange={handlePhotoSelect} className="hidden" />
-                </label>
+                </div>
               )}
+            </div>
+
+            {/* 1-Click Sample Landscape Photo */}
+            <div className="flex items-center gap-2 pt-0.5 text-xs">
+              <span className="text-[11px] text-slate-500 dark:text-[#A7BACB] font-bold">Or load sample:</span>
+              <button
+                type="button"
+                onClick={handleSelectSampleLandscape}
+                className="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-[#00C8E8] border border-cyan-400/30 text-[11px] font-bold hover:bg-cyan-500/20 cursor-pointer transition"
+              >
+                🌾 Srikakulam Agricultural Field Sample
+              </button>
             </div>
 
             {/* Landscape Environment Selector */}
