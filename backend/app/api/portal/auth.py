@@ -276,3 +276,31 @@ def update_me(
     db.commit()
     db.refresh(user)
     return serialize_user(user)
+
+
+def bootstrap_officer_from_env(db: Session) -> Optional[str]:
+    """Create/sync an authorised officer account on startup when env vars are set (for Render Free Tier with no shell)."""
+    email = os.getenv("AQUASENTRY_BOOTSTRAP_OFFICER_EMAIL", "").strip().lower()
+    password = os.getenv("AQUASENTRY_BOOTSTRAP_OFFICER_PASSWORD", "")
+    full_name = os.getenv("AQUASENTRY_BOOTSTRAP_OFFICER_NAME", "AquaSentry Officer").strip() or "AquaSentry Officer"
+    if not email or not password or "@" not in email or len(password) < 6:
+        return None
+    existing = db.query(PortalUser).filter(PortalUser.email == email).first()
+    if existing:
+        existing.role = "officer"
+        existing.password_hash = hash_password(password)
+        existing.is_active = True
+        db.commit()
+        return f"updated:{email}"
+    db.add(
+        PortalUser(
+            full_name=full_name,
+            email=email,
+            password_hash=hash_password(password),
+            role="officer",
+            language="en",
+            is_active=True,
+        )
+    )
+    db.commit()
+    return f"created:{email}"

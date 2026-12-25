@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
 from app.api.routes import router as api_router
-from app.api.portal.auth import router as auth_router
+from app.api.portal.auth import bootstrap_officer_from_env, router as auth_router
 from app.api.portal.complaints import router as complaints_router
 from app.api.portal.datasets import router as datasets_router
 from app.api.portal.modules import router as modules_router
@@ -42,6 +42,9 @@ async def lifespan(_app: FastAPI):
     db = SessionLocal()
     try:
         seed_initial_pilot_data(db)
+        boot_status = bootstrap_officer_from_env(db)
+        if boot_status:
+            logger.info("Bootstrap officer account synced (%s)", boot_status)
     finally:
         db.close()
     start_scheduler()
