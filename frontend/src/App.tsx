@@ -1,44 +1,98 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './hooks/useThemeContext';
 import { VillageProvider } from './hooks/useVillageContext';
+import { PortalProvider } from './hooks/usePortalContext';
+import { VoiceGuidanceProvider } from './hooks/useVoiceGuidance';
 import { Layout } from './components/Layout';
+import { MobileConnectivityBanner } from './components/MobileConnectivityBanner';
+import { ProtectedRoute } from './components/auth/ProtectedRoute';
+import { initNativeShell } from './services/nativeMobile';
 import { LandingPage } from './pages/LandingPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { VisionPage } from './pages/VisionPage';
-import { PredictPage } from './pages/PredictPage';
-import { GroundwaterPage } from './pages/GroundwaterPage';
-import { LocatePage } from './pages/LocatePage';
-import { IntelligencePage } from './pages/IntelligencePage';
-import { RiskPage } from './pages/RiskPage';
-import { ActionsPage } from './pages/ActionsPage';
-import { VillagesPage } from './pages/VillagesPage';
-import { SourcesPage } from './pages/SourcesPage';
-import { AboutPage } from './pages/AboutPage';
+import { CitizenLoginPage } from './pages/auth/CitizenLoginPage';
+import { OfficerLoginPage } from './pages/auth/OfficerLoginPage';
+import { CitizenDashboardPage } from './pages/citizen/CitizenDashboardPage';
+import { CitizenAquaAgriPage } from './pages/citizen/CitizenAquaAgriPage';
+import { CitizenWaterSummaryPage } from './pages/citizen/CitizenWaterSummaryPage';
+import { CitizenComplaintsPage } from './pages/citizen/CitizenComplaintsPage';
+import { TeluguAssistantPage } from './pages/citizen/TeluguAssistantPage';
+import { CitizenProfilePage } from './pages/citizen/CitizenProfilePage';
+import { OfficerDashboardPage } from './pages/officer/OfficerDashboardPage';
+import { OfficerAquaWaterPage } from './pages/officer/OfficerAquaWaterPage';
+import { OfficerAquaGroundPage } from './pages/officer/OfficerAquaGroundPage';
+import { OfficerAquaAgriPage } from './pages/officer/OfficerAquaAgriPage';
+import { OfficerComplaintsPage } from './pages/officer/OfficerComplaintsPage';
+import { OfficerDataManagementPage } from './pages/officer/OfficerDataManagementPage';
+import { OfficerSettingsPage } from './pages/officer/OfficerSettingsPage';
 
 export function App() {
+  useEffect(() => {
+    void initNativeShell();
+  }, []);
+
   return (
     <ThemeProvider>
       <BrowserRouter>
-        <VillageProvider>
-          <Layout>
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/vision" element={<VisionPage />} />
-              <Route path="/predict" element={<PredictPage />} />
-              <Route path="/groundwater" element={<GroundwaterPage />} />
-              <Route path="/locate" element={<LocatePage />} />
-              <Route path="/intelligence" element={<IntelligencePage />} />
-              <Route path="/risk" element={<RiskPage />} />
-              <Route path="/actions" element={<ActionsPage />} />
-              <Route path="/villages" element={<VillagesPage />} />
-              <Route path="/sources" element={<SourcesPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Layout>
-        </VillageProvider>
+        <PortalProvider>
+          <VoiceGuidanceProvider>
+            <VillageProvider>
+              <MobileConnectivityBanner />
+              <Routes>
+                {/* Public Opening Welcome & Role-Specific Login Screens */}
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/login/citizen" element={<CitizenLoginPage />} />
+                <Route path="/login/officer" element={<OfficerLoginPage />} />
+
+                {/* Citizen Portal — Strictly 6 pages, Citizen role verified by backend */}
+                <Route
+                  path="/citizen/*"
+                  element={
+                    <ProtectedRoute allowedRole="citizen">
+                      <Layout>
+                        <Routes>
+                          <Route index element={<Navigate to="/citizen/dashboard" replace />} />
+                          <Route path="dashboard" element={<CitizenDashboardPage />} />
+                          <Route path="agri" element={<CitizenAquaAgriPage />} />
+                          <Route path="water" element={<CitizenWaterSummaryPage />} />
+                          <Route path="complaints" element={<CitizenComplaintsPage />} />
+                          <Route path="assistant" element={<TeluguAssistantPage />} />
+                          <Route path="profile" element={<CitizenProfilePage />} />
+                          <Route path="*" element={<Navigate to="/citizen/dashboard" replace />} />
+                        </Routes>
+                      </Layout>
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* Officer Portal — Strictly 7 pages, Officer/Admin role verified by backend */}
+                <Route
+                  path="/officer/*"
+                  element={
+                    <ProtectedRoute allowedRole="officer">
+                      <Layout>
+                        <Routes>
+                          <Route index element={<Navigate to="/officer/dashboard" replace />} />
+                          <Route path="dashboard" element={<OfficerDashboardPage />} />
+                          <Route path="aquawater" element={<OfficerAquaWaterPage />} />
+                          <Route path="aquaground" element={<OfficerAquaGroundPage />} />
+                          <Route path="aquaagri" element={<OfficerAquaAgriPage />} />
+                          <Route path="complaints" element={<OfficerComplaintsPage />} />
+                          <Route path="reports" element={<Navigate to="/officer/dashboard" replace />} />
+                          <Route path="data" element={<OfficerDataManagementPage />} />
+                          <Route path="settings" element={<OfficerSettingsPage />} />
+                          <Route path="*" element={<Navigate to="/officer/dashboard" replace />} />
+                        </Routes>
+                      </Layout>
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* Catch-all redirects safely to Welcome / Role Login */}
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </VillageProvider>
+          </VoiceGuidanceProvider>
+        </PortalProvider>
       </BrowserRouter>
     </ThemeProvider>
   );

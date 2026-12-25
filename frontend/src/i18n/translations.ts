@@ -1,0 +1,388 @@
+import type { AppLanguage } from '../hooks/usePortalContext';
+
+export const CROP_NAMES_TE: Record<string, string> = {
+  'Paddy (Rice)': 'వరి (బియ్యం)',
+  Groundnut: 'వేరుశనగ',
+  Maize: 'మొక్కజొన్న',
+  'Red Gram (Arhar / Tur)': 'కందులు (రెడ్ గ్రామ్)',
+  'Ragi / Millets (Finger Millet)': 'రాగులు / చిరుధాన్యాలు',
+  'Black Gram / Green Gram': 'మినుములు / పెసలు',
+  Cotton: 'పత్తి',
+  Chilli: 'మిరప',
+};
+
+export const DATA_LABEL_TE: Record<string, string> = {
+  Measured: 'కొలిచిన డేటా',
+  'Official estimate': 'అధికారిక అంచనా',
+  'Model estimate': 'నమూనా అంచనా',
+  Unavailable: 'అందుబాటులో లేదు',
+};
+
+export const TRANSLATIONS = {
+  en: {
+    // Nav & Header
+    citizenPortal: 'Citizen Portal',
+    officerPortal: 'Officer Portal',
+    citizen: 'Citizen',
+    officer: 'Officer',
+    citizenSubtitle: 'Village Water Services & Farmer Advisory',
+    officerSubtitle: 'Andhra Pradesh Water Governance & Analytics',
+    navDashboard: 'Dashboard',
+    navAquaAgri: 'AquaAgri',
+    navWaterSummary: 'Water & Groundwater',
+    navComplaints: 'Complaints',
+    navAssistant: 'Telugu Assistant',
+    navProfile: 'Login & Profile',
+    navAquaWater: 'AquaWater',
+    navAquaGround: 'AquaGround',
+    navComplaintMgmt: 'Complaint Management',
+    navReports: 'Reports & Intelligence',
+    navDataMgmt: 'Data Management',
+    navSettings: 'Settings / Admin',
+    allDistrictsGroup: 'All 26 Andhra Pradesh Districts',
+    pilotVillagesGroup: 'Srikakulam Pilot Villages',
+    demoGroup: 'Simulated Demo Scenarios',
+    pilotSandboxTitle: 'AP Pilot Sandbox',
+    pilotSandboxDesc: 'Quick-load labeled demo scenarios (never mixed with real village records):',
+    demoA: 'Demo A: Normal Supply',
+    demoB: 'Demo B: Drought Stress',
+    safe: 'Safe',
+    deficit: 'Deficit',
+    pages: 'pages',
+    tagline: 'Predict · Explain · Prevent · Sustain',
+    // Citizen Dashboard
+    waterOverview: 'Water Overview',
+    refresh: 'Refresh',
+    rain30d: '30-Day Rainfall',
+    rain30dHint: 'What it means: Total rain received in the last 30 days. More rain helps fill tanks and recharge wells.',
+    gwDepth: 'Groundwater Depth',
+    gwDepthHint: 'What it means: Distance from ground to water in meters. Smaller number = water is closer (good). Bigger number = deeper (harder to pump).',
+    miTankHint: 'How full district irrigation tanks are now (higher % = more water).',
+    avgWellHint: 'Average water depth in official wells across the district.',
+    soilMoistHint: 'Wetness near crop roots. Below 35% = dry; above 50% = good.',
+    deepWellsHint: 'Wells deeper than 15 m — higher count means more shortage risk.',
+    labelLegendTitle: 'What do the colored data labels mean?',
+    legendMeasured: 'Actual reading from a sensor, gauge, or official well.',
+    legendOfficial: 'Published government department report or estimate.',
+    legendModel: 'Calculated by satellite or computer weather model.',
+    legendUnavailable: 'Real data is not yet available (we never make up numbers).',
+    cropWaterGuide: 'What it means: Under 450 mm = low water crop (good in dry seasons). Over 900 mm = high water crop (needs canal/full tank).',
+    gwAxisHint: 'How to read: Higher line = water closer to surface (good). Lower line = water dropped deeper.',
+    klHint: '1 kL = 1,000 liters of water storage.',
+    observed: 'Observed',
+    noWellReading: 'No verified well reading',
+    importantAlerts: 'Important Water Alerts',
+    borewellAdvisory: 'Borewell Depth Advisory',
+    openComplaints: 'Open Village Complaints',
+    activeComplaintsNote: 'active complaint(s) recorded for this location.',
+    quickActions: 'Quick Citizen Actions',
+    qaAgri: 'Crop Water Planner',
+    qaWater: 'Water & Groundwater',
+    qaComplaints: 'Report Water Issue',
+    qaAssistant: 'Telugu Assistant',
+    qaProfile: 'Login, Village & Language',
+    districtSnapshot: 'Official District Snapshot',
+    miTankFill: 'MI Tank Fill',
+    avgCgwbDepth: 'Avg Well Depth',
+    soilMoist30: 'Soil Moisture (30cm)',
+    highRiskWells: 'Deep Wells (≥15m)',
+    freshnessNote: 'Real Andhra Pradesh data is shown for all 26 districts. Missing government sources are never fabricated.',
+    backendErr: 'Backend API unreachable',
+    // Citizen AquaAgri
+    agriTitle: 'Water-Smart Crop Planner',
+    agriSubtitle: 'Pick a crop below to see how much water it needs and simple farming advice.',
+    selectCropLabel: 'Select a Crop',
+    seasonalWaterTitle: 'Seasonal Crop Water Need (mm)',
+    season: 'Season',
+    waterNeed: 'Est. Water Need',
+    duration: 'Duration',
+    days: 'days',
+    droughtTol: 'Drought Tolerance',
+    idealTemp: 'Ideal Temp',
+    soilPref: 'Best Soil Type',
+    rain14d: 'Recent 14-Day Rainfall',
+    farmerCropTipTitle: 'Simple Advice for Farmers',
+    farmerCropTipBody: 'Always choose low-water crops when tank fill or rainfall is low. Water plants in the early morning or evening and use drip irrigation or mulching to save water.',
+    enterVillageTitle: 'Enter Your Village to Check Water & Best Crops',
+    enterVillagePlaceholder: 'Type village name (e.g., Alikam, Tekkali, Kadapa...)',
+    findCropsBtn: 'Check Water & Best Crops',
+    searchingVillages: 'Searching 18,026 AP villages...',
+    noVillageMatch: 'No matching village found. Try another spelling.',
+    availableWaterAt: 'Available Water Near',
+    waterBasisNote: 'Based on real district-level official/satellite data for',
+    recommendedCropsTitle: 'Best Suitable Crops & Why',
+    reasonLabel: 'Why suitable',
+    scoreLabel: 'Score',
+    tankStorageLbl: 'Irrigation Tank Fill',
+    reservoirLbl: 'Reservoir Fill',
+    wellDepthLbl: 'Avg Well Depth',
+    soilMoistLbl: 'Root-Zone Moisture (30cm)',
+    bestPickBadge: 'Top Recommended',
+    // Citizen Water Summary
+    waterTitle: 'Water & Groundwater Summary',
+    waterSubtitle: 'Easy-to-read graphs and plain explanations for your area.',
+    gwTrendTitle: 'Groundwater Level Trend (m below ground)',
+    rainTrendTitle: 'Recent Rainfall Observations (mm)',
+    noGwData: 'No groundwater observations recorded for this location yet.',
+    noRainData: 'No rainfall observations recorded yet.',
+    plainGwTitle: 'What this groundwater graph means for you',
+    plainRainTitle: 'What this rainfall graph means for you',
+    resourcesTitle: 'Local Water Tanks & Wells',
+    noResources: 'No local water tanks or wells registered for this location yet.',
+    colName: 'Name',
+    colType: 'Type',
+    colCap: 'Capacity (kL)',
+    colLabel: 'Data Label',
+    latestLabel: 'Latest',
+    sourceLabel: 'Source',
+    // Citizen Complaints
+    cmpTitle: 'Water Complaints & Tracking',
+    cmpSubtitle: 'Report leaks, dry borewells, water quality, or canal problems.',
+    cmpFormTitle: 'Submit a New Complaint',
+    yourName: 'Your Name',
+    phoneOpt: 'Phone (optional)',
+    category: 'Category',
+    priority: 'Priority',
+    titleLbl: 'Short Title',
+    descLbl: 'Describe the Problem',
+    photoLbl: 'Photo Evidence (optional, jpg/png/webp)',
+    submitCmp: 'Submit Water Complaint',
+    submitting: 'Submitting...',
+    recentCmps: 'Recent Complaints',
+    noCmps: 'No complaints submitted yet for this location.',
+    // Citizen Profile & Login
+    profileTitle: 'Citizen Login, Profile & Settings',
+    profileSubtitle: 'Sign in with your account name/email and password, or register a new citizen account.',
+    tabLogin: 'Login',
+    tabRegister: 'Create Account',
+    tabPrefs: 'Village & Preferences',
+    signedInAs: 'Signed in as',
+    logout: 'Logout',
+    fullName: 'Full Name',
+    emailLbl: 'Email Address',
+    passwordLbl: 'Password',
+    phoneLbl: 'Mobile Number',
+    loginBtn: 'Sign In',
+    registerBtn: 'Create Citizen Account',
+    defaultVillage: 'Default District / Village',
+    prefLang: 'Website Language',
+    smsAlerts: 'Enable water shortage SMS alerts',
+    emailAlerts: 'Enable email updates for complaints',
+    savePrefs: 'Save Preferences',
+    prefsSaved: 'Preferences saved.',
+    // Telugu Assistant
+    assistantTitle: 'Telugu & English Water Assistant',
+    assistantSubtitle: 'Ask about crops, borewells, rainfall, tanks, or market prices in your district.',
+    send: 'Send',
+    voiceSoon: 'Voice coming soon',
+    askPlaceholder: 'Type your water or farming question...',
+  },
+  te: {
+    // Nav & Header
+    citizenPortal: 'పౌర పోర్టల్',
+    officerPortal: 'అధికారి పోర్టల్',
+    citizen: 'పౌరుడు',
+    officer: 'అధికారి',
+    citizenSubtitle: 'గ్రామ నీటి సేవలు & రైతు సలహాలు',
+    officerSubtitle: 'ఆంధ్రప్రదేశ్ నీటి పాలన & విశ్లేషణ',
+    navDashboard: 'డ్యాష్‌బోర్డ్',
+    navAquaAgri: 'ఆక్వా అగ్రి (పంటలు)',
+    navWaterSummary: 'నీరు & భూగర్భ జలాలు',
+    navComplaints: 'ఫిర్యాదులు',
+    navAssistant: 'తెలుగు సహాయకుడు',
+    navProfile: 'లాగిన్ & ప్రొఫైల్',
+    navAquaWater: 'ఆక్వా వాటర్',
+    navAquaGround: 'ఆక్వా గ్రౌండ్',
+    navComplaintMgmt: 'ఫిర్యాదుల నిర్వహణ',
+    navReports: 'నివేదికలు & సూచనలు',
+    navDataMgmt: 'డేటా నిర్వహణ',
+    navSettings: 'సెట్టింగులు / అడ్మిన్',
+    allDistrictsGroup: 'ఆంధ్రప్రదేశ్ లోని మొత్తం 26 జిల్లాలు',
+    pilotVillagesGroup: 'శ్రీకాకుళం పైలట్ గ్రామాలు',
+    demoGroup: 'డెమో నమూనాలు (సిమ్యులేషన్)',
+    pilotSandboxTitle: 'ఆంధ్రప్రదేశ్ డెమో శాండ్‌బాక్స్',
+    pilotSandboxDesc: 'నమూనా దృశ్యాలను తనిఖీ చేయండి (నిజమైన డేటాలో కలపబడవు):',
+    demoA: 'డెమో A: సాధారణ నీటి సరఫరా',
+    demoB: 'డెమో B: కరువు / కొరత',
+    safe: 'సురక్షితం',
+    deficit: 'లోటు',
+    pages: 'పేజీలు',
+    tagline: 'అంచనా · వివరణ · నివారణ · సుస్థిరత',
+    // Citizen Dashboard
+    waterOverview: 'నీటి పరిస్థితి సారాంశం',
+    refresh: 'తాజాగా చూపించు',
+    rain30d: 'గత 30 రోజుల వర్షపాతం',
+    rain30dHint: 'అర్థం: గత 30 రోజుల్లో కురిసిన మొత్తం వర్షం. ఎక్కువ వర్షం కురిస్తే చెరువులు నిండి బావులు రీఛార్జ్ అవుతాయి.',
+    gwDepth: 'భూగర్భ జల మట్టం',
+    gwDepthHint: 'అర్థం: భూమి నుండి నీటికి ఉన్న లోతు (మీటర్లలో). తక్కువ సంఖ్య = నీరు దగ్గరగా ఉంది (మంచిది). ఎక్కువ సంఖ్య = నీరు లోతుకు వెళ్ళింది.',
+    miTankHint: 'జిల్లాలో చెరువులు ఎంత శాతం నిండాయో చూపుతుంది (ఎక్కువ % = ఎక్కువ నీరు).',
+    avgWellHint: 'జిల్లాలోని అధికారిక బావులలో సగటు నీటి లోతు.',
+    soilMoistHint: 'పంట వేర్ల దగ్గర ఉన్న తేమ. 35% కంటే తక్కువ = ఎండిపోయింది; 50% పైన = మంచిది.',
+    deepWellsHint: '15 మీ. కంటే లోతు ఉన్న బావుల సంఖ్య — ఎక్కువ ఉంటే నీటి కొరత ప్రమాదం.',
+    labelLegendTitle: 'రంగు డేటా లేబుళ్ల అర్థం ఏమిటి?',
+    legendMeasured: 'నేరుగా కొలిచిన నిజమైన డేటా (సెన్సార్ లేదా బావి కొలత).',
+    legendOfficial: 'ప్రభుత్వ శాఖ విడుదల చేసిన అధికారిక అంచనా.',
+    legendModel: 'ఉపగ్రహం లేదా కంప్యూటర్ వాతావరణ నమూనా ద్వారా లెక్కించినది.',
+    legendUnavailable: 'నిజమైన డేటా ఇంకా అందుబాటులో లేదు (మేము కల్పిత సంఖ్యలు చూపము).',
+    cropWaterGuide: 'అర్థం: 450 మి.మీ. లోపు = తక్కువ నీటి పంట (వర్షం తక్కువగా ఉన్నప్పుడు మంచిది). 900 మి.మీ. పైన = ఎక్కువ నీటి పంట (కాలువ/చెరువు నీరు అవసరం).',
+    gwAxisHint: 'చదవడం ఎలా: గీత పైన ఉంటే నీరు దగ్గరగా ఉంది (మంచిది). కిందికి వెళితే నీరు లోతుకు పడిపోయింది.',
+    klHint: '1 kL = 1,000 లీటర్ల నీటి నిల్వ సామర్థ్యం.',
+    observed: 'నమోదైన తేదీ',
+    noWellReading: 'బావి కొలత అందుబాటులో లేదు',
+    importantAlerts: 'ముఖ్యమైన నీటి హెచ్చరికలు',
+    borewellAdvisory: 'బోరు బావి లోతు సలహా',
+    openComplaints: 'గ్రామ ఫిర్యాదులు',
+    activeComplaintsNote: 'సక్రియ ఫిర్యాదు(లు) నమోదయ్యాయి.',
+    quickActions: 'త్వరిత సేవలు',
+    qaAgri: 'పంటల నీటి ప్రణాళిక',
+    qaWater: 'నీరు & భూగర్భ జలాలు',
+    qaComplaints: 'నీటి సమస్య ఫిర్యాదు',
+    qaAssistant: 'తెలుగు సహాయకుడు',
+    qaProfile: 'లాగిన్, గ్రామం & భాష',
+    districtSnapshot: 'అధికారిక జిల్లా వివరాలు',
+    miTankFill: 'చెరువుల నిల్వ',
+    avgCgwbDepth: 'సగటు బావి లోతు',
+    soilMoist30: 'నేల తేమ (30 సెం.మీ.)',
+    highRiskWells: 'లోతైన బావులు (≥15 మీ.)',
+    freshnessNote: 'ఆంధ్రప్రదేశ్ లోని మొత్తం 26 జిల్లాలకు నిజమైన ప్రభుత్వ డేటా చూపబడుతోంది. అందుబాటులో లేని సమాచారాన్ని కల్పించము.',
+    backendErr: 'సర్వర్ అందుబాటులో లేదు',
+    // Citizen AquaAgri
+    agriTitle: 'నీటి పొదుపు పంటల ప్రణాళిక',
+    agriSubtitle: 'మీకు కావలసిన పంటను ఎంచుకుని దానికి ఎంత నీరు అవసరమో మరియు సులభమైన రైతు సలహాను చూడండి.',
+    selectCropLabel: 'ఒక పంటను ఎంచుకోండి',
+    seasonalWaterTitle: 'పంటకు అవసరమైన నీరు (మి.మీ.)',
+    season: 'పంట కాలం',
+    waterNeed: 'నీటి అవసరం',
+    duration: 'పంట రోజులు',
+    days: 'రోజులు',
+    droughtTol: 'కరువు తట్టుకునే శక్తి',
+    idealTemp: 'అనుకూల ఉష్ణోగ్రత',
+    soilPref: 'అనువైన నేల రకం',
+    rain14d: 'గత 14 రోజుల వర్షపాతం',
+    farmerCropTipTitle: 'రైతులకు సులభమైన సలహా',
+    farmerCropTipBody: 'చెరువులలో నీరు లేదా వర్షం తక్కువగా ఉన్నప్పుడు తక్కువ నీరు అవసరమైన పంటలను (రాగులు, కందులు, వేరుశనగ) ఎంచుకోండి. ఉదయం లేదా సాయంత్రం మాత్రమే నీరు పెట్టండి మరియు డ్రిప్ ఇరిగేషన్ వాడి నీటిని ఆదా చేయండి.',
+    enterVillageTitle: 'మీ గ్రామం పేరు నమోదు చేసి నీరు & ఉత్తమ పంటలను తెలుసుకోండి',
+    enterVillagePlaceholder: 'గ్రామం పేరు టైప్ చేయండి (ఉదా: Alikam, Tekkali, Kadapa...)',
+    findCropsBtn: 'నీరు & ఉత్తమ పంటలు చూడండి',
+    searchingVillages: '18,026 ఆంధ్రప్రదేశ్ గ్రామాలలో వెతుకుతున్నాము...',
+    noVillageMatch: 'సరిపోయే గ్రామం దొరకలేదు. వేరే స్పెల్లింగ్ ప్రయత్నించండి.',
+    availableWaterAt: 'సమీపంలో అందుబాటులో ఉన్న నీరు',
+    waterBasisNote: 'ఈ వివరాలు ఆ జిల్లా నిజమైన ప్రభుత్వ/ఉపగ్రహ డేటా ఆధారంగా చూపబడుతున్నాయి:',
+    recommendedCropsTitle: 'పండించడానికి ఉత్తమ పంటలు & కారణాలు',
+    reasonLabel: 'ఎందుకు అనుకూలం',
+    scoreLabel: 'స్కోర్',
+    tankStorageLbl: 'చెరువుల నిల్వ',
+    reservoirLbl: 'రిజర్వాయర్ నిల్వ',
+    wellDepthLbl: 'సగటు బావి లోతు',
+    soilMoistLbl: 'నేల తేమ (30 సెం.మీ.)',
+    bestPickBadge: 'ఉత్తమ ఎంపిక',
+    // Citizen Water Summary
+    waterTitle: 'నీరు & భూగర్భ జలాల వివరాలు',
+    waterSubtitle: 'మీ ప్రాంతపు నీటి గ్రాఫ్‌లు మరియు రైతులకు అర్థమయ్యే సులభ వివరణ.',
+    gwTrendTitle: 'భూగర్భ జల మట్టం గ్రాఫ్ (మీటర్ల లోతు)',
+    rainTrendTitle: 'ఇటీవలి వర్షపాతం గ్రాఫ్ (మి.మీ.)',
+    noGwData: 'ఈ ప్రాంతానికి భూగర్భ జల కొలతలు ఇంకా నమోదు కాలేదు.',
+    noRainData: 'వర్షపాత వివరాలు ఇంకా నమోదు కాలేదు.',
+    plainGwTitle: 'ఈ భూగర్భ జల గ్రాఫ్ అర్థం ఏమిటి?',
+    plainRainTitle: 'ఈ వర్షపాత గ్రాఫ్ అర్థం ఏమిటి?',
+    resourcesTitle: 'స్థానిక నీటి ట్యాంకులు & బావులు',
+    noResources: 'ఈ ప్రాంతానికి నీటి వనరులు ఇంకా నమోదు కాలేదు.',
+    colName: 'పేరు',
+    colType: 'రకం',
+    colCap: 'సామర్థ్యం (kL)',
+    colLabel: 'డేటా రకం',
+    latestLabel: 'తాజా విలువ',
+    sourceLabel: 'మూలం',
+    // Citizen Complaints
+    cmpTitle: 'నీటి ఫిర్యాదులు & ట్రాకింగ్',
+    cmpSubtitle: 'పైప్ లీక్‌లు, ఎండిన బోరు బావులు, నీటి నాణ్యత లేదా కాలువ సమస్యలను తెలియజేయండి.',
+    cmpFormTitle: 'కొత్త ఫిర్యాదు నమోదు చేయండి',
+    yourName: 'మీ పేరు',
+    phoneOpt: 'ఫోన్ నంబర్ (ఐచ్ఛికం)',
+    category: 'సమస్య రకం',
+    priority: 'ప్రాధాన్యత',
+    titleLbl: 'చిన్న శీర్షిక',
+    descLbl: 'సమస్య వివరాలు',
+    photoLbl: 'ఫోటో (ఐచ్ఛికం, jpg/png/webp)',
+    submitCmp: 'ఫిర్యాదు పంపండి',
+    submitting: 'పంపుతున్నాము...',
+    recentCmps: 'ఇటీవలి ఫిర్యాదులు',
+    noCmps: 'ఈ ప్రాంతానికి ఇంకా ఫిర్యాదులు నమోదు కాలేదు.',
+    // Citizen Profile & Login
+    profileTitle: 'పౌర లాగిన్, ప్రొఫైల్ & సెట్టింగులు',
+    profileSubtitle: 'మీ ఖాతాతో లాగిన్ అవ్వండి లేదా కొత్త పౌర ఖాతాను సృష్టించండి.',
+    tabLogin: 'లాగిన్',
+    tabRegister: 'కొత్త ఖాతా',
+    tabPrefs: 'గ్రామం & భాష',
+    signedInAs: 'లాగిన్ అయిన వారు',
+    logout: 'లాగ్ అవుట్',
+    fullName: 'పూర్తి పేరు',
+    emailLbl: 'ఈమెయిల్',
+    passwordLbl: 'పాస్‌వర్డ్',
+    phoneLbl: 'మొబైల్ నంబర్',
+    loginBtn: 'లాగిన్ చేయండి',
+    registerBtn: 'ఖాతా సృష్టించండి',
+    defaultVillage: 'డిఫాల్ట్ జిల్లా / గ్రామం',
+    prefLang: 'వెబ్‌సైట్ భాష',
+    smsAlerts: 'నీటి కొరత SMS హెచ్చరికలు కావాలి',
+    emailAlerts: 'ఫిర్యాదుల ఈమెయిల్ అప్‌డేట్లు కావాలి',
+    savePrefs: 'సెట్టింగులు సేవ్ చేయండి',
+    prefsSaved: 'మీ సెట్టింగులు సేవ్ అయ్యాయి.',
+    // Telugu Assistant
+    assistantTitle: 'తెలుగు & ఇంగ్లీష్ నీటి సహాయకుడు',
+    assistantSubtitle: 'మీ జిల్లాలోని పంటలు, బోరు బావులు, వర్షపాతం, చెరువులు లేదా మార్కెట్ ధరల గురించి అడగండి.',
+    send: 'పంపండి',
+    voiceSoon: 'వాయిస్ త్వరలో అందుబాటులోకి',
+    askPlaceholder: 'మీ నీటి లేదా వ్యవసాయ ప్రశ్నను ఇక్కడ టైప్ చేయండి...',
+  },
+} as const;
+
+export function getT(language: AppLanguage) {
+  return TRANSLATIONS[language === 'te' ? 'te' : 'en'];
+}
+
+export function cropNameLabel(crop: string, language: AppLanguage): string {
+  return language === 'te' ? CROP_NAMES_TE[crop] || crop : crop;
+}
+
+export function riskTextSimple(depthMbgl: number | null | undefined, language: AppLanguage): string {
+  if (depthMbgl == null) {
+    return language === 'te'
+      ? 'ఈ ప్రాంతానికి భూగర్భ జల మట్టం ఇంకా అందుబాటులో లేదు.'
+      : 'No groundwater reading is available for this area yet.';
+  }
+  if (depthMbgl < 8) {
+    return language === 'te'
+      ? `సురక్షితమైన నీటి మట్టం (${depthMbgl} మీ. లోతు): నీరు భూమి ఉపరితలానికి దగ్గరగా ఉంది. బోరు బావులు మరియు చేతిపంపులు బాగా పనిచేస్తాయి. అయినా నీటిని పొదుపుగా వాడండి.`
+      : `Good / shallow water level (${depthMbgl} m below ground): Water is close to the surface, so borewells and handpumps can draw water easily. Continue saving water to keep it healthy.`;
+  }
+  if (depthMbgl < 15) {
+    return language === 'te'
+      ? `జాగ్రత్త అవసరం (${depthMbgl} మీ. లోతు): నీటి మట్టం మధ్యస్థంగా లోతులో ఉంది. నీటిని ఎక్కువగా వాడవద్దు; వర్షపు నీటి రీఛార్జ్ గుంటలు వేయడం మంచిది.`
+      : `Moderate caution (${depthMbgl} m below ground): Water is getting deeper. Avoid excessive pumping and consider rooftop rainwater recharge pits or tank desilting.`;
+  }
+  return language === 'te'
+    ? `హెచ్చరిక (${depthMbgl} మీ. లోతు): నీరు చాలా లోతుకు పడిపోయింది! కొత్త బోరు వేసే ముందు అధికారులను సంప్రదించండి. తక్కువ నీరు పట్టే పంటలను ఎంచుకుని డ్రిప్ ఇరిగేషన్ వాడండి.`
+    : `High caution (${depthMbgl} m below ground): Water is very deep. Avoid drilling new borewells without checking local officers, switch to low-water crops, and use drip irrigation.`;
+}
+
+export function rainfallTextSimple(totalMm: number | null | undefined, language: AppLanguage): string {
+  if (totalMm == null) {
+    return language === 'te'
+      ? 'ఇటీవలి వర్షపాతం డేటా అందుబాటులో లేదు.'
+      : 'Recent rainfall information is not available yet.';
+  }
+  if (totalMm < 15) {
+    return language === 'te'
+      ? `గత 30 రోజుల్లో చాలా తక్కువ వర్షం (${totalMm} మి.మీ.) కురిసింది. చెరువులు మరియు నేల తేమ తగ్గవచ్చు కాబట్టి పంటలకు తగిన నీరు ప్రణాళిక చేసుకోండి.`
+      : `Very little rain (${totalMm} mm) in the past 30 days. Soil and tanks may dry out faster — plan irrigation carefully and save water.`;
+  }
+  if (totalMm < 60) {
+    return language === 'te'
+      ? `గత 30 రోజుల్లో తక్కువ నుండి మధ్యస్థ వర్షం (${totalMm} మి.మీ.) కురిసింది. పంటలకు అవసరాన్ని బట్టి అదనపు నీరు ఇవ్వండి.`
+      : `Light to moderate rain (${totalMm} mm) in the past 30 days. Supplement crops with scheduled irrigation where needed.`;
+  }
+  return language === 'te'
+    ? `గత 30 రోజుల్లో మంచి వర్షపాతం (${totalMm} మి.మీ.) నమోదైంది. ఇది నేల తేమను మరియు భూగర్భ జల రీఛార్జ్‌ను మెరుగుపరచడానికి సహాయపడుతుంది.`
+    : `Good rainfall (${totalMm} mm) in the past 30 days. This helps keep soil moist and recharge local tanks and wells.`;
+}

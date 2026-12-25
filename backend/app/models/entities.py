@@ -348,3 +348,129 @@ class AquaLocateObservation(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     analysis: Mapped[Optional["AquaLocateAnalysis"]] = relationship(back_populates="observations")
+
+
+# --- Phase 1 Dual-Portal Models (Citizen & Officer Portals; PostgreSQL/PostGIS-ready) ---
+
+class PortalUser(Base):
+    __tablename__ = "portal_users"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    full_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    email: Mapped[str] = mapped_column(String(180), unique=True, index=True, nullable=False)
+    password_hash: Mapped[str] = mapped_column(String(256), nullable=False)
+    role: Mapped[str] = mapped_column(String(30), default="citizen", nullable=False)  # citizen, officer, admin
+    village_id: Mapped[Optional[int]] = mapped_column(ForeignKey("villages.id", ondelete="SET NULL"))
+    phone: Mapped[Optional[str]] = mapped_column(String(30))
+    language: Mapped[str] = mapped_column(String(10), default="en", nullable=False)  # en, te
+    notifications_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class RevokedToken(Base):
+    """Stores revoked JWT/HMAC session token IDs for immediate server-side logout."""
+    __tablename__ = "revoked_tokens"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    jti: Mapped[str] = mapped_column(String(64), unique=True, index=True, nullable=False)
+    revoked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class WaterComplaint(Base):
+    __tablename__ = "water_complaints"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    ticket_id: Mapped[str] = mapped_column(String(40), unique=True, index=True, nullable=False)
+    village_id: Mapped[Optional[int]] = mapped_column(ForeignKey("villages.id", ondelete="SET NULL"), index=True)
+    user_id: Mapped[Optional[int]] = mapped_column(ForeignKey("portal_users.id", ondelete="SET NULL"))
+    reporter_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    reporter_phone: Mapped[Optional[str]] = mapped_column(String(30))
+    category: Mapped[str] = mapped_column(String(80), nullable=False)  # pipe_leak, dry_borewell, tank_low, water_quality, canal_blockage, other
+    title: Mapped[str] = mapped_column(String(180), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    photo_path: Mapped[Optional[str]] = mapped_column(String(300))
+    latitude: Mapped[Optional[float]] = mapped_column(Float)
+    longitude: Mapped[Optional[float]] = mapped_column(Float)
+    priority: Mapped[str] = mapped_column(String(20), default="medium", nullable=False)  # low, medium, high, critical
+    status: Mapped[str] = mapped_column(String(30), default="received", nullable=False)  # received, assigned, in_progress, awaiting_confirmation, reopened, resolved
+    officer_notes: Mapped[Optional[str]] = mapped_column(Text)
+    assigned_to: Mapped[Optional[str]] = mapped_column(String(120))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class ComplaintActionDetail(Base):
+    """Stores officer action taken, resolution photo, citizen confirmation, and escalation state."""
+
+    __tablename__ = "complaint_action_details"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    complaint_id: Mapped[int] = mapped_column(ForeignKey("water_complaints.id", ondelete="CASCADE"), unique=True, index=True, nullable=False)
+    action_taken: Mapped[Optional[str]] = mapped_column(Text)
+    resolution_photo_path: Mapped[Optional[str]] = mapped_column(String(300))
+    resolution_submitted_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    citizen_confirmed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    citizen_feedback: Mapped[Optional[str]] = mapped_column(Text)
+    escalated_to: Mapped[Optional[str]] = mapped_column(String(120))
+    supervisor_notified_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class ComplaintStatusHistory(Base):
+    """Immutable audit timeline of every complaint status change."""
+
+    __tablename__ = "complaint_status_history"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    complaint_id: Mapped[int] = mapped_column(ForeignKey("water_complaints.id", ondelete="CASCADE"), index=True, nullable=False)
+    old_status: Mapped[Optional[str]] = mapped_column(String(40))
+    new_status: Mapped[str] = mapped_column(String(40), nullable=False)
+    actor_role: Mapped[str] = mapped_column(String(30), default="system", nullable=False)  # citizen, officer, system
+    actor_name: Mapped[str] = mapped_column(String(120), default="System", nullable=False)
+    note: Mapped[Optional[str]] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class InAppNotification(Base):
+    """Real DB-backed in-app notifications for citizens, officers, and supervisors."""
+
+    __tablename__ = "in_app_notifications"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    complaint_id: Mapped[Optional[int]] = mapped_column(ForeignKey("water_complaints.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[Optional[int]] = mapped_column(ForeignKey("portal_users.id", ondelete="CASCADE"), index=True)
+    ticket_id: Mapped[Optional[str]] = mapped_column(String(40), index=True)
+    target_role: Mapped[str] = mapped_column(String(30), default="officer", nullable=False, index=True)  # citizen, officer, supervisor
+    title: Mapped[str] = mapped_column(String(180), nullable=False)
+    message: Mapped[str] = mapped_column(Text, nullable=False)
+    is_read: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class DatasetSyncLog(Base):
+    __tablename__ = "dataset_sync_logs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    dataset_number: Mapped[str] = mapped_column(String(10), index=True, nullable=False)
+    dataset_name: Mapped[str] = mapped_column(String(180), nullable=False)
+    module: Mapped[str] = mapped_column(String(60), default="common")  # aquawater, aquaground, aquaagri, common
+    source_url: Mapped[Optional[str]] = mapped_column(String(500))
+    fetch_method: Mapped[str] = mapped_column(String(60), default="manual_file")
+    sync_status: Mapped[str] = mapped_column(String(40), default="not_synced")  # verified, pending, unavailable, blocked
+    validation_status: Mapped[str] = mapped_column(String(40), default="pending")
+    last_sync_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    latest_observation_date: Mapped[Optional[str]] = mapped_column(String(40))
+    record_count: Mapped[Optional[int]] = mapped_column(Integer)
+    notes: Mapped[Optional[str]] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SystemSetting(Base):
+    __tablename__ = "system_settings"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    key: Mapped[str] = mapped_column(String(100), unique=True, index=True, nullable=False)
+    value_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    description: Mapped[Optional[str]] = mapped_column(String(300))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

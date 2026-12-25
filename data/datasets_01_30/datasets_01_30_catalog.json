@@ -1,0 +1,441 @@
+{
+  "generated_at": "2026-12-24",
+  "location": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry-AI/data/datasets_01_30",
+  "total_folders": 30,
+  "available_count": 20,
+  "partial_count": 7,
+  "missing_count": 3,
+  "total_size_mb": 1419.52,
+  "shared_folders": [
+    "00_AP_Boundaries",
+    "00_Shared_GIS_Layers",
+    "00_Master_Registers"
+  ],
+  "datasets": [
+    {
+      "dataset_number": "01",
+      "folder": "Dataset_01_Rainfall",
+      "relative_path": "data/datasets_01_30/Dataset_01_Rainfall",
+      "status": "PARTIAL",
+      "file_count": 6,
+      "data_file_count": 5,
+      "size_mb": 7.65,
+      "sample_files": [
+        "Original/DISTRICT_RAINFALL_DEPARTUREWEEKLY_COUNTRY_INDIA_c.pdf",
+        "Original/DISTRICT_RAINFALL_DISTRIBUTION_COUNTRY_INDIA_cd (1).pdf",
+        "Original/downloadDir2026_12_20_12_22_54_919.zip",
+        "Original/STATE_RAINFALL_DISTRIBUTION_COUNTRY_INDIA_cd.pdf",
+        "Original/SUBDIVISION_RAINFALL_DEPARTUREWEEKLY_COUNTRY_INDIA_c.pdf"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "02",
+      "folder": "Dataset_02_Reservoirs",
+      "relative_path": "data/datasets_01_30/Dataset_02_Reservoirs",
+      "status": "AVAILABLE",
+      "file_count": 2,
+      "data_file_count": 1,
+      "size_mb": 0.05,
+      "sample_files": [
+        "Original/Reservoir Details_1797750646360.xls"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "03",
+      "folder": "Dataset_03_MI_Tanks",
+      "relative_path": "data/datasets_01_30/Dataset_03_MI_Tanks",
+      "status": "AVAILABLE",
+      "file_count": 2,
+      "data_file_count": 1,
+      "size_mb": 0.01,
+      "sample_files": [
+        "Original/MITANK_FILL_REPORT_1797750742652.xls"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "04",
+      "folder": "Dataset_04_Groundwater",
+      "relative_path": "data/datasets_01_30/Dataset_04_Groundwater",
+      "status": "AVAILABLE",
+      "file_count": 4,
+      "data_file_count": 3,
+      "size_mb": 0.02,
+      "sample_files": [
+        "Original/APT_Table_1797750869596.xls",
+        "Original/GW_DFMS_Levels_1797750861166.xls",
+        "Original/GW_Levels_1797750845262.xls"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "05",
+      "folder": "Dataset_05_Soil_Moisture",
+      "relative_path": "data/datasets_01_30/Dataset_05_Soil_Moisture",
+      "status": "AVAILABLE",
+      "file_count": 2,
+      "data_file_count": 1,
+      "size_mb": 0.01,
+      "sample_files": [
+        "Original/Soil moisture summary_1797754221220.xls"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "06",
+      "folder": "Dataset_06_Water_Conservation_Structures",
+      "relative_path": "data/datasets_01_30/Dataset_06_Water_Conservation_Structures",
+      "status": "AVAILABLE",
+      "file_count": 15,
+      "data_file_count": 14,
+      "size_mb": 238.06,
+      "sample_files": [
+        "Original/apwrims_ap_checkdams_full.geojson",
+        "Original/apwrims_ap_farmponds_full.csv",
+        "Original/apwrims_ap_mitanks_full.geojson",
+        "Original/apwrims_cattleponds.geojson",
+        "Original/apwrims_checkdams_existing.geojson",
+        "Original/apwrims_checkdams_proposed.geojson"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "07",
+      "folder": "Dataset_07_MISSING",
+      "relative_path": "data/datasets_01_30/Dataset_07_MISSING",
+      "status": "MISSING",
+      "file_count": 1,
+      "data_file_count": 0,
+      "size_mb": 0.0,
+      "sample_files": [],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "08",
+      "folder": "Dataset_08_MISSING",
+      "relative_path": "data/datasets_01_30/Dataset_08_MISSING",
+      "status": "MISSING",
+      "file_count": 1,
+      "data_file_count": 0,
+      "size_mb": 0.0,
+      "sample_files": [],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "09",
+      "folder": "Dataset_09_Irrigation_Projects",
+      "relative_path": "data/datasets_01_30/Dataset_09_Irrigation_Projects",
+      "status": "PARTIAL",
+      "file_count": 3,
+      "data_file_count": 3,
+      "size_mb": 14.59,
+      "sample_files": [
+        "Dataset_09_AP_Irrigation_Projects.xlsx",
+        "Original_Source_PDFs/AP_Socio_Economic_Survey_2024_25.pdf",
+        "Original_Source_PDFs/nrld-2019.pdf"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "10",
+      "folder": "Dataset_10_DEM_Elevation",
+      "relative_path": "data/datasets_01_30/Dataset_10_DEM_Elevation",
+      "status": "AVAILABLE",
+      "file_count": 57,
+      "data_file_count": 56,
+      "size_mb": 229.12,
+      "sample_files": [
+        "Dataset_10_AP_DEM_Elevation.xlsx",
+        "Dataset_10_DEM_Elevation.xlsx",
+        "Original_GeoTIFF_Tiles/Copernicus_DSM_COG_30_N12_00_E076_00_DEM.tif",
+        "Original_GeoTIFF_Tiles/Copernicus_DSM_COG_30_N12_00_E077_00_DEM.tif",
+        "Original_GeoTIFF_Tiles/Copernicus_DSM_COG_30_N12_00_E078_00_DEM.tif",
+        "Original_GeoTIFF_Tiles/Copernicus_DSM_COG_30_N12_00_E079_00_DEM.tif"
+      ],
+      "full_archive_path": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry_Datasets_10_19/10_DEM_Elevation"
+    },
+    {
+      "dataset_number": "11",
+      "folder": "Dataset_11_Slope_Terrain",
+      "relative_path": "data/datasets_01_30/Dataset_11_Slope_Terrain",
+      "status": "AVAILABLE",
+      "file_count": 6,
+      "data_file_count": 3,
+      "size_mb": 637.65,
+      "sample_files": [
+        "Dataset_11_Slope_Terrain.xlsx",
+        "Derived/ap_slope_percent_30m_derived.tif",
+        "Derived/ap_terrain_class_30m_derived.tif"
+      ],
+      "full_archive_path": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry_Datasets_10_19/11_Slope_Terrain"
+    },
+    {
+      "dataset_number": "12",
+      "folder": "Dataset_12_Geology_Lithology",
+      "relative_path": "data/datasets_01_30/Dataset_12_Geology_Lithology",
+      "status": "AVAILABLE",
+      "file_count": 3,
+      "data_file_count": 1,
+      "size_mb": 2.95,
+      "sample_files": [
+        "Dataset_12_Geology_Lithology.xlsx"
+      ],
+      "full_archive_path": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry_Datasets_10_19/12_Geology_Lithology"
+    },
+    {
+      "dataset_number": "13",
+      "folder": "Dataset_13_Geomorphology",
+      "relative_path": "data/datasets_01_30/Dataset_13_Geomorphology",
+      "status": "AVAILABLE",
+      "file_count": 3,
+      "data_file_count": 1,
+      "size_mb": 2.91,
+      "sample_files": [
+        "Dataset_13_Geomorphology.xlsx"
+      ],
+      "full_archive_path": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry_Datasets_10_19/13_Geomorphology"
+    },
+    {
+      "dataset_number": "14",
+      "folder": "Dataset_14_Soil_Characteristics",
+      "relative_path": "data/datasets_01_30/Dataset_14_Soil_Characteristics",
+      "status": "AVAILABLE",
+      "file_count": 5,
+      "data_file_count": 3,
+      "size_mb": 7.91,
+      "sample_files": [
+        "Dataset_14_Soil_Characteristics.xlsx",
+        "Original/soilgrids_bbox_nitrogen_0-5cm_mean_250m.tif",
+        "Processed/ap_soilgrids_nitrogen_0-5cm_mean_250m.tif"
+      ],
+      "full_archive_path": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry_Datasets_10_19/14_Soil_Characteristics"
+    },
+    {
+      "dataset_number": "15",
+      "folder": "Dataset_15_Lineaments_Faults",
+      "relative_path": "data/datasets_01_30/Dataset_15_Lineaments_Faults",
+      "status": "AVAILABLE",
+      "file_count": 3,
+      "data_file_count": 1,
+      "size_mb": 2.14,
+      "sample_files": [
+        "Dataset_15_Lineament_Fault.xlsx"
+      ],
+      "full_archive_path": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry_Datasets_10_19/15_Lineament_Fault"
+    },
+    {
+      "dataset_number": "16",
+      "folder": "Dataset_16_Drainage_Network",
+      "relative_path": "data/datasets_01_30/Dataset_16_Drainage_Network",
+      "status": "AVAILABLE",
+      "file_count": 3,
+      "data_file_count": 1,
+      "size_mb": 10.37,
+      "sample_files": [
+        "Dataset_16_Drainage_Network.xlsx"
+      ],
+      "full_archive_path": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry_Datasets_10_19/16_Drainage_Network"
+    },
+    {
+      "dataset_number": "17",
+      "folder": "Dataset_17_Land_Use_Land_Cover",
+      "relative_path": "data/datasets_01_30/Dataset_17_Land_Use_Land_Cover",
+      "status": "AVAILABLE",
+      "file_count": 3,
+      "data_file_count": 1,
+      "size_mb": 7.38,
+      "sample_files": [
+        "Dataset_17_Land_Use_Land_Cover.xlsx"
+      ],
+      "full_archive_path": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry_Datasets_10_19/17_Land_Use_Land_Cover"
+    },
+    {
+      "dataset_number": "18",
+      "folder": "Dataset_18_Hydrogeology_Aquifer",
+      "relative_path": "data/datasets_01_30/Dataset_18_Hydrogeology_Aquifer",
+      "status": "AVAILABLE",
+      "file_count": 3,
+      "data_file_count": 1,
+      "size_mb": 0.2,
+      "sample_files": [
+        "Dataset_18_Hydrogeology_Aquifer.xlsx"
+      ],
+      "full_archive_path": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry_Datasets_10_19/18_Hydrogeology_Aquifer"
+    },
+    {
+      "dataset_number": "19",
+      "folder": "Dataset_19_Borewell_Exploration",
+      "relative_path": "data/datasets_01_30/Dataset_19_Borewell_Exploration",
+      "status": "PARTIAL",
+      "file_count": 4,
+      "data_file_count": 2,
+      "size_mb": 34.22,
+      "sample_files": [
+        "Dataset_19_Borewell_Exploration.xlsx",
+        "Original/apwrims_uravakonda_abandoned_borewells.geojson"
+      ],
+      "full_archive_path": "C:/Users/DIVYA19/.gemini/antigravity/scratch/AquaSentry_Datasets_10_19/19_Borewell_Exploration"
+    },
+    {
+      "dataset_number": "20",
+      "folder": "Dataset_20_MISSING",
+      "relative_path": "data/datasets_01_30/Dataset_20_MISSING",
+      "status": "MISSING",
+      "file_count": 1,
+      "data_file_count": 0,
+      "size_mb": 0.0,
+      "sample_files": [],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "21",
+      "folder": "Dataset_21_Agricultural_Market_Prices",
+      "relative_path": "data/datasets_01_30/Dataset_21_Agricultural_Market_Prices",
+      "status": "PARTIAL",
+      "file_count": 1,
+      "data_file_count": 1,
+      "size_mb": 2.02,
+      "sample_files": [
+        "Dataset_21_AP_Agricultural_Market_Prices.xlsx"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "22",
+      "folder": "Dataset_22_Irrigation_Coverage",
+      "relative_path": "data/datasets_01_30/Dataset_22_Irrigation_Coverage",
+      "status": "AVAILABLE",
+      "file_count": 2,
+      "data_file_count": 2,
+      "size_mb": 8.69,
+      "sample_files": [
+        "Dataset_22_AP_Irrigation_Coverage.xlsx",
+        "Original_Source_PDFs/AP_Socio_Economic_Survey_2024_25.pdf"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "23",
+      "folder": "Dataset_23_Evapotranspiration",
+      "relative_path": "data/datasets_01_30/Dataset_23_Evapotranspiration",
+      "status": "PARTIAL",
+      "file_count": 31,
+      "data_file_count": 31,
+      "size_mb": 101.99,
+      "sample_files": [
+        "Dataset_23_AP_Evapotranspiration.xlsx",
+        "Original_Raster_Files/MOD16A3GF.A2020001.h25v07.061.2021024220607_ET_500m.tif",
+        "Original_Raster_Files/MOD16A3GF.A2020001.h25v07.061.2021024220607_ET_QC_500m.tif",
+        "Original_Raster_Files/MOD16A3GF.A2020001.h25v07.061.2021024220607_PET_500m.tif",
+        "Original_Raster_Files/MOD16A3GF.A2020001.h26v07.061.2021024214235_ET_500m.tif",
+        "Original_Raster_Files/MOD16A3GF.A2020001.h26v07.061.2021024214235_ET_QC_500m.tif"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "24",
+      "folder": "Dataset_24_Temperature_Data",
+      "relative_path": "data/datasets_01_30/Dataset_24_Temperature_Data",
+      "status": "AVAILABLE",
+      "file_count": 1,
+      "data_file_count": 1,
+      "size_mb": 2.64,
+      "sample_files": [
+        "Dataset_24_AP_Temperature_Data.xlsx"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "25",
+      "folder": "Dataset_25_Relative_Humidity",
+      "relative_path": "data/datasets_01_30/Dataset_25_Relative_Humidity",
+      "status": "AVAILABLE",
+      "file_count": 1,
+      "data_file_count": 1,
+      "size_mb": 1.79,
+      "sample_files": [
+        "Dataset_25_AP_Relative_Humidity.xlsx"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "26",
+      "folder": "Dataset_26_Weather_Forecast",
+      "relative_path": "data/datasets_01_30/Dataset_26_Weather_Forecast",
+      "status": "PARTIAL",
+      "file_count": 4,
+      "data_file_count": 4,
+      "size_mb": 0.13,
+      "sample_files": [
+        "Dataset_26_Weather_Forecast.xlsx"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "27",
+      "folder": "Dataset_27_NDVI",
+      "relative_path": "data/datasets_01_30/Dataset_27_NDVI",
+      "status": "AVAILABLE",
+      "file_count": 13,
+      "data_file_count": 13,
+      "size_mb": 80.59,
+      "sample_files": [
+        "Dataset_27_AP_NDVI.xlsx",
+        "Original_Raster_Files/MOD13Q1.A2026305.h25v07.061.2026323170006_250m_16_days_NDVI.tif",
+        "Original_Raster_Files/MOD13Q1.A2026305.h25v07.061.2026323170006_250m_16_days_pixel_reliability.tif",
+        "Original_Raster_Files/MOD13Q1.A2026305.h25v07.061.2026323170006_250m_16_days_VI_Quality.tif",
+        "Original_Raster_Files/MOD13Q1.A2026305.h26v07.061.2026323165522_250m_16_days_NDVI.tif",
+        "Original_Raster_Files/MOD13Q1.A2026305.h26v07.061.2026323165522_250m_16_days_pixel_reliability.tif"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "28",
+      "folder": "Dataset_28_Flood_Drought",
+      "relative_path": "data/datasets_01_30/Dataset_28_Flood_Drought",
+      "status": "PARTIAL",
+      "file_count": 4,
+      "data_file_count": 4,
+      "size_mb": 2.97,
+      "sample_files": [
+        "Dataset_28_AP_Flood_Drought.xlsx",
+        "ind_glide_events.csv",
+        "ind_glide_events.geojson"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "29",
+      "folder": "Dataset_29_Well_Groundwater_Monitoring",
+      "relative_path": "data/datasets_01_30/Dataset_29_Well_Groundwater_Monitoring",
+      "status": "AVAILABLE",
+      "file_count": 3,
+      "data_file_count": 3,
+      "size_mb": 11.11,
+      "sample_files": [
+        "Dataset_29_AP_Well_Groundwater_Monitoring.xlsx",
+        "Original_CGWB_PDFs/gw_year_book_2023-2024_final.pdf",
+        "Original_CGWB_PDFs/January_2026.pdf"
+      ],
+      "full_archive_path": null
+    },
+    {
+      "dataset_number": "30",
+      "folder": "Dataset_30_Population_Households",
+      "relative_path": "data/datasets_01_30/Dataset_30_Population_Households",
+      "status": "AVAILABLE",
+      "file_count": 4,
+      "data_file_count": 4,
+      "size_mb": 12.33,
+      "sample_files": [
+        "Dataset_30_AP_Census_2011_Population_Households.xlsx",
+        "Original_Census_2011_Files/2011-IndiaState-0000.xlsx",
+        "Original_Census_2011_Files/2011-IndiaStateDist-0000.xlsx",
+        "Original_Census_2011_Files/2011-IndiaStateDistSbDist-0000.xlsx"
+      ],
+      "full_archive_path": null
+    }
+  ]
+}

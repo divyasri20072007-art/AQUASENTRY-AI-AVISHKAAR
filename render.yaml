@@ -14,6 +14,12 @@ services:
         value: INFO
       - key: CORS_ORIGINS
         value: "*"
+      - key: AQUASENTRY_AUTH_SECRET
+        generateValue: true
+      - key: AQUASENTRY_ENFORCE_RBAC
+        value: "true"
+      - key: AQUASENTRY_OFFICER_INVITE_CODE
+        sync: false
 
   # 2. Frontend React / Vite Static Site (Completely Free on Render, No Vercel needed)
   - type: static

@@ -12,18 +12,7 @@ import {
   getMockVision,
 } from './mockData';
 import { INITIAL_PILOT_VILLAGES } from '../hooks/useVillageContext';
-
-function getApiBase(): string {
-  const envUrl = (import.meta as any).env?.VITE_API_BASE_URL;
-  if (envUrl && typeof envUrl === 'string' && envUrl.trim().length > 0) {
-    let clean = envUrl.trim().replace(/\/+$/, '');
-    if (!clean.endsWith('/api') && !clean.includes('/api/')) {
-      clean = `${clean}/api`;
-    }
-    return clean;
-  }
-  return '/api';
-}
+import { getApiBase } from './apiConfig';
 
 const API_BASE = getApiBase();
 

@@ -504,8 +504,28 @@
   animation: pulseGlowRing 2.5s ease-in-out infinite;
 }
 
+@keyframes logoFloat3D {
+  0%, 100% {
+    transform: translateY(0px) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotateY(10deg);
+  }
+}
+
+.animate-logo-float {
+  animation: logoFloat3D 5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.page-transition {
+  animation: entranceSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Accessibility: Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+  .animate-logo-float,
+  .page-transition,
   .animate-float-1,
   .animate-float-2,
   .animate-float-3,

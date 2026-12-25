@@ -1,0 +1,3135 @@
+{
+  "generated_at": "2026-12-24T20:00:30.641835+00:00",
+  "database_path": "C:\\Users\\DIVYA19\\.gemini\\antigravity\\scratch\\AquaSentry-AI\\backend\\aquasentry.db",
+  "database_size_mb": 16.77,
+  "disk_folders_count": 33,
+  "disk_folders": [
+    "00_AP_Boundaries",
+    "00_Master_Registers",
+    "00_Shared_GIS_Layers",
+    "Dataset_01_Rainfall",
+    "Dataset_02_Reservoirs",
+    "Dataset_03_MI_Tanks",
+    "Dataset_04_Groundwater",
+    "Dataset_05_Soil_Moisture",
+    "Dataset_06_Water_Conservation_Structures",
+    "Dataset_07_MISSING",
+    "Dataset_08_MISSING",
+    "Dataset_09_Irrigation_Projects",
+    "Dataset_10_DEM_Elevation",
+    "Dataset_11_Slope_Terrain",
+    "Dataset_12_Geology_Lithology",
+    "Dataset_13_Geomorphology",
+    "Dataset_14_Soil_Characteristics",
+    "Dataset_15_Lineaments_Faults",
+    "Dataset_16_Drainage_Network",
+    "Dataset_17_Land_Use_Land_Cover",
+    "Dataset_18_Hydrogeology_Aquifer",
+    "Dataset_19_Borewell_Exploration",
+    "Dataset_20_MISSING",
+    "Dataset_21_Agricultural_Market_Prices",
+    "Dataset_22_Irrigation_Coverage",
+    "Dataset_23_Evapotranspiration",
+    "Dataset_24_Temperature_Data",
+    "Dataset_25_Relative_Humidity",
+    "Dataset_26_Weather_Forecast",
+    "Dataset_27_NDVI",
+    "Dataset_28_Flood_Drought",
+    "Dataset_29_Well_Groundwater_Monitoring",
+    "Dataset_30_Population_Households"
+  ],
+  "table_counts": {
+    "aqualocate_analyses": 2,
+    "aqualocate_observations": 0,
+    "data_import_history": 0,
+    "data_sources": 6,
+    "dataset_sync_logs": 0,
+    "groundwater_observations": 8,
+    "image_analysis_results": 3,
+    "locations": 34,
+    "p2_ap_districts": 26,
+    "p2_ap_villages": 18026,
+    "p2_aquifer_units": 61,
+    "p2_census_2011": 677,
+    "p2_cgwb_wells": 593,
+    "p2_conservation_structures": 10,
+    "p2_dataset_registry": 30,
+    "p2_disaster_events": 140,
+    "p2_district_environment": 26,
+    "p2_district_rainfall_30d": 780,
+    "p2_district_remote_sensing": 26,
+    "p2_gw_apt_stations": 26,
+    "p2_gw_district_levels": 28,
+    "p2_ingestion_runs": 20,
+    "p2_irrigation_coverage": 52,
+    "p2_irrigation_projects": 84,
+    "p2_market_prices": 29361,
+    "p2_mi_tanks": 27,
+    "p2_raster_layers": 100,
+    "p2_reservoirs": 119,
+    "p2_soil_moisture": 28,
+    "p2_weather_forecasts": 300,
+    "p2_weather_obs": 4669,
+    "portal_users": 0,
+    "predictions": 4,
+    "rainfall_observations": 113,
+    "recommended_interventions": 6,
+    "risk_assessments": 4,
+    "storage_info": 2,
+    "system_settings": 0,
+    "uploaded_images": 5,
+    "villages": 34,
+    "water_complaints": 0,
+    "water_demand": 2,
+    "water_resources": 12,
+    "water_supply": 2
+  },
+  "quality_checks": {
+    "p2_cgwb_wells": {
+      "total": 593,
+      "out_of_ap_or_null": 0,
+      "dup_well_ids": 0,
+      "null_depth": 0
+    },
+    "p2_ap_villages": {
+      "total": 18026,
+      "distinct_districts": 29,
+      "distinct_mandals": 688
+    },
+    "p2_raster_layers": {
+      "total": 100,
+      "by_crs": {
+        "EPSG:4326": 56,
+        "PROJCS[\"unknown\",GEOGCS[\"unknown\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Interrupted_Goode_Homolosine\"],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]": 2,
+        "PROJCS[\"unnamed\",GEOGCS[\"Unknown datum based upon the custom spheroid\",DATUM[\"Not specified (based on custom spheroid)\",SPHEROID[\"Custom spheroid\",6371007.181,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Sinusoidal\"],PARAMETER[\"longitude_of_center\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]": 42
+      },
+      "by_dataset": {
+        "10": 54,
+        "11": 2,
+        "14": 2,
+        "23": 30,
+        "27": 12
+      }
+    },
+    "p2_market_prices": {
+      "total": 29361,
+      "null_modal_price": 0,
+      "distinct_districts": 13,
+      "date_min": "2015-01-01",
+      "date_max": "2026-04-20"
+    }
+  },
+  "registry_summary": {
+    "total_datasets": 30,
+    "available_count": 20,
+    "partial_count": 7,
+    "missing_count": 3,
+    "imported_datasets": 21,
+    "total_records_imported": 36353
+  },
+  "datasets": [
+    {
+      "dataset_id": "01",
+      "name": "Rainfall (IMD Distribution & Weekly Departure PDFs + LGD Directory ZIP)",
+      "folder_name": "Dataset_01_Rainfall",
+      "source": "India Meteorological Department (IMD) / Local Government Directory (MoPR)",
+      "source_url": "https://mausam.imd.gov.in/",
+      "module_association": "aquawater",
+      "observation_date": "2026-12-20 (ZIP timestamp)",
+      "availability_status": "PARTIAL",
+      "validation_status": "Verified on disk",
+      "sync_status": "ON_DISK_ONLY",
+      "records_imported": 0,
+      "data_file_count": 5,
+      "size_mb": 7.65,
+      "last_sync_at": null,
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "Rainfall PDFs cover all-India (AP extraction & tabular conversion pending Phase 2). Note: downloadDir2026_12_20_12_22_54_919.zip actually contains LGD Andhra Pradesh (State Code 28) District/Sub-district/Village Excel XML lists (filenames contain colons illegal on Windows; kept intact inside ZIP)."
+    },
+    {
+      "dataset_id": "02",
+      "name": "Major & Medium Reservoir Details (APWRIMS)",
+      "folder_name": "Dataset_02_Reservoirs",
+      "source": "Andhra Pradesh Water Resources Information & Management System (APWRIMS)",
+      "source_url": "https://apwrims.ap.gov.in/",
+      "module_association": "aquawater",
+      "observation_date": "2026-12-20",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 119,
+      "data_file_count": 1,
+      "size_mb": 0.05,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "Snapshot exported as HTML-table .xls from APWRIMS (units: feet, TMC). Automated parsing & sync pending Phase 2."
+    },
+    {
+      "dataset_id": "03",
+      "name": "Minor Irrigation (MI) Tank Fill Report (APWRIMS)",
+      "folder_name": "Dataset_03_MI_Tanks",
+      "source": "Andhra Pradesh Water Resources Information & Management System (APWRIMS)",
+      "source_url": "https://apwrims.ap.gov.in/",
+      "module_association": "aquawater",
+      "observation_date": "2026-12-20 (export timestamp)",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 27,
+      "data_file_count": 1,
+      "size_mb": 0.01,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "District-wise APWRIMS MI tank fill snapshot (storage in TMC, fill %, count brackets). Automated sync pending Phase 2."
+    },
+    {
+      "dataset_id": "04",
+      "name": "Groundwater Levels, DFMS Flow Meters & APT Stations (APWRIMS)",
+      "folder_name": "Dataset_04_Groundwater",
+      "source": "Andhra Pradesh Water Resources Information & Management System (APWRIMS)",
+      "source_url": "https://apwrims.ap.gov.in/",
+      "module_association": "aquaground",
+      "observation_date": "2026-12-20",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 54,
+      "data_file_count": 3,
+      "size_mb": 0.02,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "Contains district-wise real-time average levels (m bgl & TMC available as of Dec 1 2026), DFMS flow meters (Oct 2024\u2013Feb 2025 sample), and APT test stations. Automated sync pending Phase 2."
+    },
+    {
+      "dataset_id": "05",
+      "name": "Soil Moisture Summary (5, 30, 100 & 150 cm Depths, APWRIMS)",
+      "folder_name": "Dataset_05_Soil_Moisture",
+      "source": "Andhra Pradesh Water Resources Information & Management System (APWRIMS)",
+      "source_url": "https://apwrims.ap.gov.in/",
+      "module_association": "aquaagri",
+      "observation_date": "2026-12-20 (export timestamp)",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 28,
+      "data_file_count": 1,
+      "size_mb": 0.01,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "District-wise APWRIMS soil moisture snapshot (TMC & % at 5, 30, 100, 150 cm depths). Automated sync pending Phase 2."
+    },
+    {
+      "dataset_id": "06",
+      "name": "Water Conservation Structures (Check Dams, Percolation Tanks, Farm Ponds, MI Tanks, RWH, Cattle Ponds, Check Walls, ARS)",
+      "folder_name": "Dataset_06_Water_Conservation_Structures",
+      "source": "Water Resources Department, Government of Andhra Pradesh (APWRIMS) & India-WRIS",
+      "source_url": "https://apwrims.ap.gov.in/",
+      "module_association": "aquawater",
+      "observation_date": "2026-12-20",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 10,
+      "data_file_count": 14,
+      "size_mb": 238.06,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "Construction year and live operational status largely absent from public WFS views. District field uses legacy 13-district names. ap_wcs_others timed out; nrega.nic.in returned HTTP 503. Checkdams_existing/proposed overlap partially with checkdams_full \u2014 keep layers separate when summing."
+    },
+    {
+      "dataset_id": "07",
+      "name": "MISSING",
+      "folder_name": "Dataset_07_MISSING",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "unassigned",
+      "observation_date": null,
+      "availability_status": "MISSING",
+      "validation_status": "Unavailable",
+      "sync_status": "MISSING",
+      "records_imported": 0,
+      "data_file_count": 0,
+      "size_mb": 0.0,
+      "last_sync_at": null,
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "08",
+      "name": "MISSING",
+      "folder_name": "Dataset_08_MISSING",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "unassigned",
+      "observation_date": null,
+      "availability_status": "MISSING",
+      "validation_status": "Unavailable",
+      "sync_status": "MISSING",
+      "records_imported": 0,
+      "data_file_count": 0,
+      "size_mb": 0.0,
+      "last_sync_at": null,
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "09",
+      "name": "Irrigation Projects",
+      "folder_name": "Dataset_09_Irrigation_Projects",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "aquawater",
+      "observation_date": null,
+      "availability_status": "PARTIAL",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 84,
+      "data_file_count": 3,
+      "size_mb": 14.59,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "10",
+      "name": "DEM Elevation",
+      "folder_name": "Dataset_10_DEM_Elevation",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "common",
+      "observation_date": null,
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 54,
+      "data_file_count": 56,
+      "size_mb": 229.12,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "11",
+      "name": "Slope and Terrain Characteristics (Derived from Copernicus GLO-30 DEM)",
+      "folder_name": "Dataset_11_Slope_Terrain",
+      "source": "Derived locally from ESA Copernicus GLO-30 DEM (Dataset 10) + ISRO Bhuvan reference WMS",
+      "source_url": "https://registry.opendata.aws/copernicus-dem/ | https://bhuvan-vec1.nrsc.gov.in",
+      "module_association": "common",
+      "observation_date": "2011\u20132015 (base DEM acquisition)",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 28,
+      "data_file_count": 3,
+      "size_mb": 637.65,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "Slope (%) computed as tan(rad(slope_deg))*100; 7-class FAO/IMSD slope thresholds (0-1, 1-3, 3-5, 5-10, 10-15, 15-30, >30 deg). DSM-based slope includes canopy/building edges."
+    },
+    {
+      "dataset_id": "12",
+      "name": "Geology and Lithology",
+      "folder_name": "Dataset_12_Geology_Lithology",
+      "source": "ISRO/NRSC Bhuvan (RGNDWM 1:50k), Macrostrat v2, CGWB India-WRIS",
+      "source_url": "https://bhuvan-vec1.nrsc.gov.in | https://macrostrat.org | https://bhukosh.gsi.gov.in/Bhukosh/Public",
+      "module_association": "aquaground",
+      "observation_date": "2024 (Macrostrat v2)",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified on disk",
+      "sync_status": "ON_DISK_ONLY",
+      "records_imported": 0,
+      "data_file_count": 1,
+      "size_mb": 2.95,
+      "last_sync_at": null,
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "GSI Bhukosh portal requires interactive login and failed to respond to automated probe on 2026-12-20; USGS geo8ag returned HTTP 202 empty. Mitigated via Bhuvan 1:50k gw:AP_LGEOM + Macrostrat + CGWB lithologs."
+    },
+    {
+      "dataset_id": "13",
+      "name": "Geomorphology (Landforms)",
+      "folder_name": "Dataset_13_Geomorphology",
+      "source": "ISRO / NRSC Bhuvan (RGNDWM Groundwater Prospects)",
+      "source_url": "https://bhuvan-vec1.nrsc.gov.in",
+      "module_association": "aquaground",
+      "observation_date": "2016 (RGNDWM)",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified on disk",
+      "sync_status": "ON_DISK_ONLY",
+      "records_imported": 0,
+      "data_file_count": 1,
+      "size_mb": 2.91,
+      "last_sync_at": null,
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "Original RGNDWM geomorphology-lithology code schema preserved. Separate GSI Bhukosh 50k geomorphology requires login."
+    },
+    {
+      "dataset_id": "14",
+      "name": "Soil Characteristics (Texture, Depth/BD, pH, SOC, CFVO, CEC, WRB, AWC & Total Nitrogen)",
+      "folder_name": "Dataset_14_Soil_Characteristics",
+      "source": "ISRIC SoilGrids 2.0 (NBSS&LUP attributes restricted; Soil Health Card portal checked)",
+      "source_url": "https://soilgrids.org | https://maps.isric.org | https://soilhealth.dac.gov.in/",
+      "module_association": "aquaagri",
+      "observation_date": "2020 (SoilGrids 2.0)",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 28,
+      "data_file_count": 3,
+      "size_mb": 7.91,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "SoilGrids 2.0 does NOT include Electrical Conductivity (EC), Available Phosphorus (P), or Available Potassium (K) \u2014 left unavailable, never fabricated. AWC is derived via Saxton & Rawls (2006) pedotransfer function. Total Nitrogen 0-5cm copied from aquasentry_maps."
+    },
+    {
+      "dataset_id": "15",
+      "name": "Lineaments and Faults",
+      "folder_name": "Dataset_15_Lineaments_Faults",
+      "source": "ISRO / NRSC Bhuvan (RGNDWM 1:50k) & GEM Global Active Faults",
+      "source_url": "https://bhuvan-vec1.nrsc.gov.in | https://github.com/GEMScienceTools/gem-global-active-faults",
+      "module_association": "aquaground",
+      "observation_date": "2020 (GEM)",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified on disk",
+      "sync_status": "ON_DISK_ONLY",
+      "records_imported": 0,
+      "data_file_count": 1,
+      "size_mb": 2.14,
+      "last_sync_at": null,
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "0 active Holocene faults in GEM within AP cratonic shield; structural lineaments/fractures come from Bhuvan 1:50k gw:AP_STRU1. Konaseema has 0 mapped lineaments (expected in thick deltaic alluvium)."
+    },
+    {
+      "dataset_id": "16",
+      "name": "Drainage Network and Drainage Density",
+      "folder_name": "Dataset_16_Drainage_Network",
+      "source": "HydroSHEDS v1.0, India-WRIS (CWC) & Derived DEM D8 Streams",
+      "source_url": "https://www.hydrosheds.org | https://arc.indiawris.gov.in | https://apwrims.ap.gov.in/",
+      "module_association": "aquawater",
+      "observation_date": "HydroSHEDS v1.0 / WRIS current",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified on disk",
+      "sync_status": "ON_DISK_ONLY",
+      "records_imported": 0,
+      "data_file_count": 1,
+      "size_mb": 10.37,
+      "last_sync_at": null,
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "Drainage density (km/km\u00b2) is derived locally from authentic HydroRIVERS + DEM D8 network (250 m EPSG:32644), NOT downloaded as a standalone official government raster."
+    },
+    {
+      "dataset_id": "17",
+      "name": "Land Use / Land Cover (LULC)",
+      "folder_name": "Dataset_17_Land_Use_Land_Cover",
+      "source": "ESA WorldCover (10 m), Copernicus CGLS-LC100 (100 m), India-WRIS Wetlands/Waterbodies/FSI, Bhuvan",
+      "source_url": "https://esa-worldcover.org | https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02 | https://bhuvan.nrsc.gov.in/",
+      "module_association": "aquaagri",
+      "observation_date": "2021 (local) / 2023 (verified online STAC)",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 26,
+      "data_file_count": 1,
+      "size_mb": 7.38,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "5 Esri/IO 2023 10 m tiles total 743 MB; skipped bulk download because only 6.05 GB free on C:. Exact STAC collection/tile IDs verified and recorded."
+    },
+    {
+      "dataset_id": "18",
+      "name": "Hydrogeology and Aquifer Information (EXACT recovered name)",
+      "folder_name": "Dataset_18_Hydrogeology_Aquifer",
+      "source": "CGWB, India-WRIS, NWIC National Water Data Portal",
+      "source_url": "https://cgwb.gov.in | https://arc.indiawris.gov.in | https://nwdp.nwic.gov.in",
+      "module_association": "aquaground",
+      "observation_date": "2025 (GWR 2025)",
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 61,
+      "data_file_count": 1,
+      "size_mb": 0.2,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "Hydraulic conductivity (K) and fractured-zone thickness are not separate numeric columns in public CGWB FeatureServer/2 (transmissivity m\u00b2/day, yield m\u00b3/day, specific yield %, zone_m, mbgl ARE present)."
+    },
+    {
+      "dataset_id": "19",
+      "name": "Borewell and Groundwater Exploration Data (EXACT recovered name)",
+      "folder_name": "Dataset_19_Borewell_Exploration",
+      "source": "CGWB India-WRIS, NWIC, AP Ground Water Dept. (APWRIMS)",
+      "source_url": "https://arc.indiawris.gov.in | https://nwdp.nwic.gov.in | https://apwrims.ap.gov.in/",
+      "module_association": "aquaground",
+      "observation_date": "2026",
+      "availability_status": "PARTIAL",
+      "validation_status": "Verified on disk",
+      "sync_status": "ON_DISK_ONLY",
+      "records_imported": 0,
+      "data_file_count": 2,
+      "size_mb": 34.22,
+      "last_sync_at": null,
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": "608 of 670 mandals lack a public CGWB exploratory litholog well point in India-WRIS FeatureServer/0. 18 of 670 mandals lack an AP GW Dept monthly station (WIMS covers 665/670)."
+    },
+    {
+      "dataset_id": "20",
+      "name": "MISSING",
+      "folder_name": "Dataset_20_MISSING",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "unassigned",
+      "observation_date": null,
+      "availability_status": "MISSING",
+      "validation_status": "Unavailable",
+      "sync_status": "MISSING",
+      "records_imported": 0,
+      "data_file_count": 0,
+      "size_mb": 0.0,
+      "last_sync_at": null,
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "21",
+      "name": "Agricultural Market Prices",
+      "folder_name": "Dataset_21_Agricultural_Market_Prices",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "aquaagri",
+      "observation_date": null,
+      "availability_status": "PARTIAL",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 29361,
+      "data_file_count": 1,
+      "size_mb": 2.02,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "22",
+      "name": "Irrigation Coverage",
+      "folder_name": "Dataset_22_Irrigation_Coverage",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "aquaagri",
+      "observation_date": null,
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 52,
+      "data_file_count": 2,
+      "size_mb": 8.69,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "23",
+      "name": "Evapotranspiration",
+      "folder_name": "Dataset_23_Evapotranspiration",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "aquaagri",
+      "observation_date": null,
+      "availability_status": "PARTIAL",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 30,
+      "data_file_count": 31,
+      "size_mb": 101.99,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "24",
+      "name": "Temperature Data",
+      "folder_name": "Dataset_24_Temperature_Data",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "aquaagri",
+      "observation_date": null,
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 2342,
+      "data_file_count": 1,
+      "size_mb": 2.64,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "25",
+      "name": "Relative Humidity",
+      "folder_name": "Dataset_25_Relative_Humidity",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "aquaagri",
+      "observation_date": null,
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 2327,
+      "data_file_count": 1,
+      "size_mb": 1.79,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "26",
+      "name": "Weather Forecast",
+      "folder_name": "Dataset_26_Weather_Forecast",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "aquawater",
+      "observation_date": "2026-12-30",
+      "availability_status": "PARTIAL",
+      "validation_status": "Verified in DB",
+      "sync_status": "SYNC_SUCCESS",
+      "records_imported": 300,
+      "data_file_count": 4,
+      "size_mb": 0.13,
+      "last_sync_at": "2026-12-24T01:14:37.308611+00:00",
+      "next_sync_at": "2026-12-24T13:08:41.550681",
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "27",
+      "name": "NDVI",
+      "folder_name": "Dataset_27_NDVI",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "aquaagri",
+      "observation_date": null,
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 12,
+      "data_file_count": 13,
+      "size_mb": 80.59,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "28",
+      "name": "Flood Drought",
+      "folder_name": "Dataset_28_Flood_Drought",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "aquawater",
+      "observation_date": "2026-11-01",
+      "availability_status": "PARTIAL",
+      "validation_status": "Verified in DB",
+      "sync_status": "SYNC_SUCCESS",
+      "records_imported": 140,
+      "data_file_count": 4,
+      "size_mb": 2.97,
+      "last_sync_at": "2026-12-24T01:08:42.993286",
+      "next_sync_at": "2026-12-25T01:08:42.993286",
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "29",
+      "name": "Well Groundwater Monitoring",
+      "folder_name": "Dataset_29_Well_Groundwater_Monitoring",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "aquaground",
+      "observation_date": null,
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 593,
+      "data_file_count": 3,
+      "size_mb": 11.11,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    },
+    {
+      "dataset_id": "30",
+      "name": "Population Households",
+      "folder_name": "Dataset_30_Population_Households",
+      "source": "See dataset metadata",
+      "source_url": null,
+      "module_association": "common",
+      "observation_date": null,
+      "availability_status": "AVAILABLE",
+      "validation_status": "Verified in DB",
+      "sync_status": "IMPORTED_LOCAL",
+      "records_imported": 677,
+      "data_file_count": 4,
+      "size_mb": 12.33,
+      "last_sync_at": "2026-12-24T01:07:57.584444",
+      "next_sync_at": null,
+      "error_details": null,
+      "notes": null
+    }
+  ],
+  "revalidation_result": {
+    "status": "VALIDATED",
+    "datasets_checked": 30,
+    "rasters_indexed": 100,
+    "warnings": []
+  },
+  "district_coverage_summary": {
+    "total_districts": 26,
+    "note": "26/26 districts have core terrain/soil/LULC, GW levels, CGWB wells, soil moisture, irrigation coverage, rainfall 30d & 7d forecasts. Note: D21 & D30 reflect erstwhile 13-district boundaries; D24/25 station records exist for 11 districts with physical IMD/NOAA stations.",
+    "min_coverage_pct": 69.2,
+    "max_coverage_pct": 100.0,
+    "districts": [
+      {
+        "district_name": "Alluri Sitharama Raju",
+        "available_count": 10,
+        "total_layers": 13,
+        "coverage_pct": 76.9,
+        "cgwb_well_count": 30,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D21_market_prices",
+          "D24_25_station_wx",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Anakapalli",
+        "available_count": 10,
+        "total_layers": 13,
+        "coverage_pct": 76.9,
+        "cgwb_well_count": 15,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D21_market_prices",
+          "D24_25_station_wx",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Ananthapuramu",
+        "available_count": 12,
+        "total_layers": 13,
+        "coverage_pct": 92.3,
+        "cgwb_well_count": 28,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": [
+          "D24_25_station_wx"
+        ]
+      },
+      {
+        "district_name": "Annamayya",
+        "available_count": 12,
+        "total_layers": 13,
+        "coverage_pct": 92.3,
+        "cgwb_well_count": 33,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Bapatla",
+        "available_count": 9,
+        "total_layers": 13,
+        "coverage_pct": 69.2,
+        "cgwb_well_count": 15,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": false,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D02_reservoirs",
+          "D21_market_prices",
+          "D24_25_station_wx",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Chittoor",
+        "available_count": 12,
+        "total_layers": 13,
+        "coverage_pct": 92.3,
+        "cgwb_well_count": 25,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": [
+          "D24_25_station_wx"
+        ]
+      },
+      {
+        "district_name": "Dr. B.R. Ambedkar Konaseema",
+        "available_count": 9,
+        "total_layers": 13,
+        "coverage_pct": 69.2,
+        "cgwb_well_count": 30,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": false,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D03_mi_tanks",
+          "D21_market_prices",
+          "D24_25_station_wx",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "East Godavari",
+        "available_count": 12,
+        "total_layers": 13,
+        "coverage_pct": 92.3,
+        "cgwb_well_count": 20,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": [
+          "D24_25_station_wx"
+        ]
+      },
+      {
+        "district_name": "Eluru",
+        "available_count": 10,
+        "total_layers": 13,
+        "coverage_pct": 76.9,
+        "cgwb_well_count": 24,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D21_market_prices",
+          "D24_25_station_wx",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Guntur",
+        "available_count": 11,
+        "total_layers": 13,
+        "coverage_pct": 84.6,
+        "cgwb_well_count": 14,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": false,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": [
+          "D02_reservoirs",
+          "D24_25_station_wx"
+        ]
+      },
+      {
+        "district_name": "Kakinada",
+        "available_count": 11,
+        "total_layers": 13,
+        "coverage_pct": 84.6,
+        "cgwb_well_count": 14,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D21_market_prices",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Krishna",
+        "available_count": 12,
+        "total_layers": 13,
+        "coverage_pct": 92.3,
+        "cgwb_well_count": 17,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": false,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": [
+          "D02_reservoirs"
+        ]
+      },
+      {
+        "district_name": "Kurnool",
+        "available_count": 12,
+        "total_layers": 13,
+        "coverage_pct": 92.3,
+        "cgwb_well_count": 15,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": [
+          "D24_25_station_wx"
+        ]
+      },
+      {
+        "district_name": "NTR",
+        "available_count": 11,
+        "total_layers": 13,
+        "coverage_pct": 84.6,
+        "cgwb_well_count": 16,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D21_market_prices",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Nandyal",
+        "available_count": 10,
+        "total_layers": 13,
+        "coverage_pct": 76.9,
+        "cgwb_well_count": 17,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D21_market_prices",
+          "D24_25_station_wx",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Palnadu",
+        "available_count": 11,
+        "total_layers": 13,
+        "coverage_pct": 84.6,
+        "cgwb_well_count": 23,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D21_market_prices",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Parvathipuram Manyam",
+        "available_count": 10,
+        "total_layers": 13,
+        "coverage_pct": 76.9,
+        "cgwb_well_count": 17,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D21_market_prices",
+          "D24_25_station_wx",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Prakasam",
+        "available_count": 12,
+        "total_layers": 13,
+        "coverage_pct": 92.3,
+        "cgwb_well_count": 30,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": [
+          "D24_25_station_wx"
+        ]
+      },
+      {
+        "district_name": "Sri Potti Sriramulu Nellore",
+        "available_count": 13,
+        "total_layers": 13,
+        "coverage_pct": 100.0,
+        "cgwb_well_count": 32,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": []
+      },
+      {
+        "district_name": "Sri Sathya Sai",
+        "available_count": 10,
+        "total_layers": 13,
+        "coverage_pct": 76.9,
+        "cgwb_well_count": 29,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D21_market_prices",
+          "D24_25_station_wx",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Srikakulam",
+        "available_count": 13,
+        "total_layers": 13,
+        "coverage_pct": 100.0,
+        "cgwb_well_count": 37,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": []
+      },
+      {
+        "district_name": "Tirupati",
+        "available_count": 11,
+        "total_layers": 13,
+        "coverage_pct": 84.6,
+        "cgwb_well_count": 28,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": false
+        },
+        "missing_layers": [
+          "D21_market_prices",
+          "D30_census_2011"
+        ]
+      },
+      {
+        "district_name": "Visakhapatnam",
+        "available_count": 13,
+        "total_layers": 13,
+        "coverage_pct": 100.0,
+        "cgwb_well_count": 13,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": []
+      },
+      {
+        "district_name": "Vizianagaram",
+        "available_count": 12,
+        "total_layers": 13,
+        "coverage_pct": 92.3,
+        "cgwb_well_count": 18,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": false,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": [
+          "D24_25_station_wx"
+        ]
+      },
+      {
+        "district_name": "West Godavari",
+        "available_count": 12,
+        "total_layers": 13,
+        "coverage_pct": 92.3,
+        "cgwb_well_count": 22,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": false,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": true,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": [
+          "D02_reservoirs"
+        ]
+      },
+      {
+        "district_name": "YSR Kadapa",
+        "available_count": 12,
+        "total_layers": 13,
+        "coverage_pct": 92.3,
+        "cgwb_well_count": 31,
+        "checks": {
+          "D01_rain_30d": true,
+          "D02_reservoirs": true,
+          "D03_mi_tanks": true,
+          "D04_gw_apwrims": true,
+          "D05_soil_moisture": true,
+          "D11_14_17_env": true,
+          "D14_23_27_rs": true,
+          "D21_market_prices": false,
+          "D22_irrigation_cov": true,
+          "D24_25_station_wx": true,
+          "D26_forecast": true,
+          "D29_cgwb_wells": true,
+          "D30_census_2011": true
+        },
+        "missing_layers": [
+          "D21_market_prices"
+        ]
+      }
+    ]
+  },
+  "shared_intelligence_checks": {
+    "Srikakulam": {
+      "insights": 4,
+      "missing": 0,
+      "sample_modules": {
+        "aquawater": {
+          "reservoir_count": 7,
+          "reservoir_current_tmc": 8.01,
+          "reservoir_gross_tmc": 11.29,
+          "reservoir_fill_pct": 70.9,
+          "reservoir_obs_dates": [
+            "2026-12-20"
+          ],
+          "state_conservation_structures_d06": 814859,
+          "india_ap_disaster_logs_d28": 133,
+          "rain_30d_mm": 10.2,
+          "rain_period": "2026-11-24 to 2026-12-23",
+          "forecast_7d_mm": 0
+        },
+        "aquaground": {
+          "cgwb_well_count": 37,
+          "avg_cgwb_depth_mbgl": 3.11,
+          "watch_wells_8_15m": 1,
+          "high_risk_wells_15m": 0,
+          "apwrims_current_mbgl": 5.28,
+          "apwrims_obs_date": "2026-12-20",
+          "slope_mean_deg": 3.93
+        },
+        "aquaagri": {
+          "soil_moisture_30cm_pct": 64.35,
+          "et_actual_mm_yr": 775.99,
+          "pet_mm_yr": 1883.853,
+          "ndvi_mean": 0.603,
+          "net_irrigated_lakh_ha": 1.31,
+          "gross_irrigated_lakh_ha": 1.58,
+          "market_price_records": 773
+        }
+      }
+    },
+    "YSR Kadapa": {
+      "insights": 4,
+      "missing": 1,
+      "sample_modules": {
+        "aquawater": {
+          "reservoir_count": 15,
+          "reservoir_current_tmc": 28.74,
+          "reservoir_gross_tmc": 79.16,
+          "reservoir_fill_pct": 36.3,
+          "reservoir_obs_dates": [
+            "2026-12-20"
+          ],
+          "state_conservation_structures_d06": 814859,
+          "india_ap_disaster_logs_d28": 133,
+          "rain_30d_mm": 23.1,
+          "rain_period": "2026-11-24 to 2026-12-23",
+          "forecast_7d_mm": 1.8
+        },
+        "aquaground": {
+          "cgwb_well_count": 31,
+          "avg_cgwb_depth_mbgl": 4.64,
+          "watch_wells_8_15m": 3,
+          "high_risk_wells_15m": 1,
+          "apwrims_current_mbgl": 14.52,
+          "apwrims_obs_date": "2026-12-20",
+          "slope_mean_deg": 5.34
+        },
+        "aquaagri": {
+          "soil_moisture_30cm_pct": 13.66,
+          "et_actual_mm_yr": 514.895,
+          "pet_mm_yr": 2239.674,
+          "ndvi_mean": 0.526,
+          "net_irrigated_lakh_ha": 1.17,
+          "gross_irrigated_lakh_ha": 1.22,
+          "market_price_records": 0
+        }
+      }
+    },
+    "Guntur": {
+      "insights": 3,
+      "missing": 1,
+      "sample_modules": {
+        "aquawater": {
+          "reservoir_count": 0,
+          "reservoir_current_tmc": null,
+          "reservoir_gross_tmc": null,
+          "reservoir_fill_pct": null,
+          "reservoir_obs_dates": [],
+          "state_conservation_structures_d06": 814859,
+          "india_ap_disaster_logs_d28": 133,
+          "rain_30d_mm": 33.4,
+          "rain_period": "2026-11-24 to 2026-12-23",
+          "forecast_7d_mm": 2.7
+        },
+        "aquaground": {
+          "cgwb_well_count": 14,
+          "avg_cgwb_depth_mbgl": 1.63,
+          "watch_wells_8_15m": 0,
+          "high_risk_wells_15m": 0,
+          "apwrims_current_mbgl": 3.82,
+          "apwrims_obs_date": "2026-12-20",
+          "slope_mean_deg": 0.78
+        },
+        "aquaagri": {
+          "soil_moisture_30cm_pct": 71.01,
+          "et_actual_mm_yr": 564.91,
+          "pet_mm_yr": 2072.881,
+          "ndvi_mean": 0.579,
+          "net_irrigated_lakh_ha": 0.83,
+          "gross_irrigated_lakh_ha": 1.09,
+          "market_price_records": 2974
+        }
+      }
+    }
+  },
+  "telecom_status": {
+    "exotel_voice": {
+      "configured": false,
+      "status": "NOT_CONFIGURED",
+      "capability": "Automated Telugu voice calls (IVR alerts & complaint updates)",
+      "required_env": [
+        "EXOTEL_SID",
+        "EXOTEL_API_KEY",
+        "EXOTEL_API_TOKEN",
+        "EXOTEL_CALLER_ID"
+      ]
+    },
+    "sms_alerts": {
+      "configured": false,
+      "status": "NOT_CONFIGURED",
+      "capability": "SMS water shortage alerts, complaint ticket & status notifications",
+      "required_env": [
+        "SMS_GATEWAY_API_KEY",
+        "SMS_SENDER_ID"
+      ]
+    },
+    "in_app_websocket": {
+      "configured": true,
+      "status": "ACTIVE",
+      "capability": "Real-time dashboard notifications for sync runs & complaint escalation (/ws/sync)"
+    },
+    "consent_policy": "Citizens must explicitly opt in to SMS or automated voice alerts. No paid telecommunication provider is activated automatically.",
+    "live_delivery_verified": false
+  },
+  "scheduler_status": {
+    "enabled": false,
+    "running": false,
+    "intervals": {
+      "open_meteo_d26_hours": 6,
+      "gdacs_d28_hours": 24
+    },
+    "last_runs": {
+      "open_meteo_last_attempt": null,
+      "gdacs_last_attempt": null,
+      "open_meteo_last_status": null,
+      "gdacs_last_status": null
+    }
+  },
+  "ml_model_status": {
+    "ready": true,
+    "trained_at": "2026-12-24T09:20:20.017392+00:00",
+    "samples_used": 593,
+    "districts_covered": 26,
+    "class_distribution": {
+      "shallow_lt8m": 534,
+      "watch_8_15m": 37,
+      "high_risk_ge15m": 22
+    },
+    "depth_regressor_cv5": {
+      "algorithm": "RandomForestRegressor (200 trees, max_depth=8)",
+      "target": "CGWB Jan 2026 water_level_mbgl (m bgl)",
+      "mae_m": 2.823,
+      "r2": 0.139
+    },
+    "risk_classifier_cv5": {
+      "algorithm": "RandomForestClassifier (balanced, 200 trees, max_depth=7)",
+      "target": "Elevated depth risk (>=8 m bgl vs <8 m bgl)",
+      "accuracy": 0.836,
+      "f1_weighted": 0.844,
+      "f1_positive": 0.26
+    },
+    "top_features": [
+      {
+        "feature": "latitude",
+        "importance": 0.4786
+      },
+      {
+        "feature": "longitude",
+        "importance": 0.3637
+      },
+      {
+        "feature": "sand_pct",
+        "importance": 0.0333
+      },
+      {
+        "feature": "rh_30d_avg",
+        "importance": 0.0268
+      },
+      {
+        "feature": "ndvi_mean",
+        "importance": 0.0201
+      },
+      {
+        "feature": "sm_30cm_pct",
+        "importance": 0.0097
+      },
+      {
+        "feature": "awc_derived",
+        "importance": 0.0085
+      },
+      {
+        "feature": "soil_nitrogen_g_kg",
+        "importance": 0.0082
+      },
+      {
+        "feature": "rain_30d_mm",
+        "importance": 0.0082
+      },
+      {
+        "feature": "tmax_30d_avg",
+        "importance": 0.0068
+      }
+    ],
+    "scientific_limitations": [
+      "Trained on a single-season official CGWB snapshot (Jan 2026, n=593 wells) joined to district-scale predictors; NOT a multi-year borewell-level time-series forecast.",
+      "Predicts spatial groundwater depth tendency and watch/risk screening only \u2014 always verify with local field piezometer / pump tests before drilling.",
+      "Outputs are strictly labeled 'Model estimate'."
+    ]
+  },
+  "complaint_sla_sample_ok": true,
+  "p2_schemas": {
+    "p2_ap_districts": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "district_id",
+        "type": "VARCHAR(80)",
+        "pk": false
+      },
+      {
+        "name": "district_name",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "centroid_lat",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "centroid_lon",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "area_sqkm",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "boundary_year",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      }
+    ],
+    "p2_ap_villages": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "village_key",
+        "type": "VARCHAR(180)",
+        "pk": false
+      },
+      {
+        "name": "village_name",
+        "type": "VARCHAR(140)",
+        "pk": false
+      },
+      {
+        "name": "mandal_name",
+        "type": "VARCHAR(140)",
+        "pk": false
+      },
+      {
+        "name": "district_name",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "latitude",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "longitude",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      }
+    ],
+    "p2_aquifer_units": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "aquifer_code",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "aquifer_name",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "aquifer_system",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "aquifer_type",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "depth_zone_m",
+        "type": "VARCHAR(80)",
+        "pk": false
+      },
+      {
+        "name": "yield_m3_per_day",
+        "type": "VARCHAR(80)",
+        "pk": false
+      },
+      {
+        "name": "transmissivity_m2_day",
+        "type": "VARCHAR(80)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      }
+    ],
+    "p2_census_2011": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "census_year",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "district_code",
+        "type": "VARCHAR(20)",
+        "pk": false
+      },
+      {
+        "name": "district_name_2011",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "mandal_code",
+        "type": "VARCHAR(20)",
+        "pk": false
+      },
+      {
+        "name": "mandal_name",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "households",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "total_population",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "male_population",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "female_population",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "rural_population",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(180)",
+        "pk": false
+      }
+    ],
+    "p2_cgwb_wells": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "well_id",
+        "type": "VARCHAR(60)",
+        "pk": false
+      },
+      {
+        "name": "well_name",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "well_type",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "mandal",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "latitude",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "longitude",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "water_level_mbgl",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "observation_date",
+        "type": "DATE",
+        "pk": false
+      },
+      {
+        "name": "unit",
+        "type": "VARCHAR(20)",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      }
+    ],
+    "p2_conservation_structures": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "source_file",
+        "type": "VARCHAR(180)",
+        "pk": false
+      },
+      {
+        "name": "category",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "feature_count",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "valid_ap_coords",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "with_capacity",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "distinct_districts",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(200)",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      }
+    ],
+    "p2_dataset_registry": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "dataset_id",
+        "type": "VARCHAR(8)",
+        "pk": false
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(200)",
+        "pk": false
+      },
+      {
+        "name": "folder_name",
+        "type": "VARCHAR(200)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(250)",
+        "pk": false
+      },
+      {
+        "name": "source_url",
+        "type": "VARCHAR(500)",
+        "pk": false
+      },
+      {
+        "name": "file_format",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "module_association",
+        "type": "VARCHAR(100)",
+        "pk": false
+      },
+      {
+        "name": "geographic_coverage",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "observation_date",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "update_frequency",
+        "type": "VARCHAR(80)",
+        "pk": false
+      },
+      {
+        "name": "availability_status",
+        "type": "VARCHAR(24)",
+        "pk": false
+      },
+      {
+        "name": "validation_status",
+        "type": "VARCHAR(80)",
+        "pk": false
+      },
+      {
+        "name": "sync_method",
+        "type": "VARCHAR(60)",
+        "pk": false
+      },
+      {
+        "name": "sync_status",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "records_imported",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "data_file_count",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "size_mb",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "last_sync_at",
+        "type": "DATETIME",
+        "pk": false
+      },
+      {
+        "name": "next_sync_at",
+        "type": "DATETIME",
+        "pk": false
+      },
+      {
+        "name": "error_details",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "pk": false
+      }
+    ],
+    "p2_disaster_events": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "event_id",
+        "type": "VARCHAR(80)",
+        "pk": false
+      },
+      {
+        "name": "hazard_type",
+        "type": "VARCHAR(100)",
+        "pk": false
+      },
+      {
+        "name": "event_name",
+        "type": "VARCHAR(240)",
+        "pk": false
+      },
+      {
+        "name": "start_date",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "end_date",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "alert_level",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "severity_summary",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "latitude",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "longitude",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "ap_relevance",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "report_url",
+        "type": "VARCHAR(500)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      }
+    ],
+    "p2_district_environment": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "district_id",
+        "type": "VARCHAR(80)",
+        "pk": false
+      },
+      {
+        "name": "district_name",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "area_sqkm",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "slope_mean_deg",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "slope_max_deg",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "tri_mean_m",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "sand_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "silt_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "clay_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "soc_g_kg",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "ph_h2o",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "bulk_density_g_cm3",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "awc_derived",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "usda_texture_class",
+        "type": "VARCHAR(80)",
+        "pk": false
+      },
+      {
+        "name": "lulc_year",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "cropland_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "forest_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "builtup_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "water_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "bare_sparse_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "wetland_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      }
+    ],
+    "p2_district_rainfall_30d": [
+      {
+        "name": "district",
+        "type": "TEXT",
+        "pk": true
+      },
+      {
+        "name": "obs_date",
+        "type": "TEXT",
+        "pk": true
+      },
+      {
+        "name": "rainfall_mm",
+        "type": "REAL",
+        "pk": false
+      },
+      {
+        "name": "tmax_c",
+        "type": "REAL",
+        "pk": false
+      },
+      {
+        "name": "tmin_c",
+        "type": "REAL",
+        "pk": false
+      },
+      {
+        "name": "rh_mean_pct",
+        "type": "REAL",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "TEXT",
+        "pk": false
+      }
+    ],
+    "p2_district_remote_sensing": [
+      {
+        "name": "district_name",
+        "type": "TEXT",
+        "pk": true
+      },
+      {
+        "name": "soil_nitrogen_g_kg",
+        "type": "REAL",
+        "pk": false
+      },
+      {
+        "name": "et_actual_mm_yr",
+        "type": "REAL",
+        "pk": false
+      },
+      {
+        "name": "pet_mm_yr",
+        "type": "REAL",
+        "pk": false
+      },
+      {
+        "name": "et_period",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ndvi_mean",
+        "type": "REAL",
+        "pk": false
+      },
+      {
+        "name": "ndvi_period",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "sources",
+        "type": "TEXT",
+        "pk": false
+      }
+    ],
+    "p2_gw_apt_stations": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "apt_name",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "mandal",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "geology",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "static_water_level_mbgl",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "discharge_lps",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      }
+    ],
+    "p2_gw_district_levels": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "current_mbgl",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "last_year_mbgl",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "pre_monsoon_mbgl",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "post_monsoon_mbgl",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "available_gw_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "snapshot_label",
+        "type": "VARCHAR(60)",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      }
+    ],
+    "p2_ingestion_runs": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "dataset_id",
+        "type": "VARCHAR(8)",
+        "pk": false
+      },
+      {
+        "name": "source_file",
+        "type": "VARCHAR(300)",
+        "pk": false
+      },
+      {
+        "name": "source_hash",
+        "type": "VARCHAR(64)",
+        "pk": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(24)",
+        "pk": false
+      },
+      {
+        "name": "rows_read",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "rows_inserted",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "rows_skipped",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "validation_errors",
+        "type": "JSON",
+        "pk": false
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ran_at",
+        "type": "DATETIME",
+        "pk": false
+      }
+    ],
+    "p2_irrigation_coverage": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "agri_year",
+        "type": "VARCHAR(24)",
+        "pk": false
+      },
+      {
+        "name": "metric_type",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "canals_lakh_ha",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "tanks_lakh_ha",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "wells_lakh_ha",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "others_lakh_ha",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "total_lakh_ha",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "unit",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(200)",
+        "pk": false
+      }
+    ],
+    "p2_irrigation_projects": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "project_name",
+        "type": "VARCHAR(220)",
+        "pk": false
+      },
+      {
+        "name": "category",
+        "type": "VARCHAR(100)",
+        "pk": false
+      },
+      {
+        "name": "district_location",
+        "type": "VARCHAR(220)",
+        "pk": false
+      },
+      {
+        "name": "river_source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "pct_work_done",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "operational_status",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "new_ayacut_acres",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "stabilized_ayacut_acres",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "storage_capacity_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "frl_m",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(220)",
+        "pk": false
+      }
+    ],
+    "p2_market_prices": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "market",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "commodity_group",
+        "type": "VARCHAR(100)",
+        "pk": false
+      },
+      {
+        "name": "commodity",
+        "type": "VARCHAR(140)",
+        "pk": false
+      },
+      {
+        "name": "variety",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "arrival_date",
+        "type": "DATE",
+        "pk": false
+      },
+      {
+        "name": "min_price",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "max_price",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "modal_price",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "unit",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      }
+    ],
+    "p2_mi_tanks": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "total_tanks",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "storage_capacity_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "current_storage_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "fill_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "last_year_storage_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "change_storage_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "tanks_full",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "tanks_75pct",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "tanks_50pct",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "tanks_25pct",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "tanks_0pct",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "snapshot_label",
+        "type": "VARCHAR(60)",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      }
+    ],
+    "p2_raster_layers": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "dataset_id",
+        "type": "VARCHAR(8)",
+        "pk": false
+      },
+      {
+        "name": "relative_path",
+        "type": "VARCHAR(320)",
+        "pk": false
+      },
+      {
+        "name": "product_name",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "crs",
+        "type": "VARCHAR(80)",
+        "pk": false
+      },
+      {
+        "name": "width",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "height",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "resolution_x",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "resolution_y",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "bounds_json",
+        "type": "JSON",
+        "pk": false
+      },
+      {
+        "name": "size_mb",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      }
+    ],
+    "p2_reservoirs": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "reservoir_name",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "basin",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "frl_ft",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "gross_capacity_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "dead_storage_level_ft",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "dead_storage_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "current_level_ft",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "current_storage_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "flood_cushion_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "last_year_storage_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "inflow_cusecs",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "outflow_cusecs",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "observed_at_text",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "snapshot_label",
+        "type": "VARCHAR(60)",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      }
+    ],
+    "p2_soil_moisture": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "sm_5cm_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "sm_5cm_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "sm_30cm_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "sm_30cm_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "sm_100cm_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "sm_100cm_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "sm_150cm_tmc",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "sm_150cm_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "snapshot_label",
+        "type": "VARCHAR(60)",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      }
+    ],
+    "p2_weather_forecasts": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "district_hq",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "latitude",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "longitude",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "issue_date",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "valid_date",
+        "type": "DATE",
+        "pk": false
+      },
+      {
+        "name": "tmax_c",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "tmin_c",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "precipitation_mm",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "rain_prob_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "weather_code",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "synced_at",
+        "type": "DATETIME",
+        "pk": false
+      }
+    ],
+    "p2_weather_obs": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "dataset_id",
+        "type": "VARCHAR(8)",
+        "pk": false
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(120)",
+        "pk": false
+      },
+      {
+        "name": "station_name",
+        "type": "VARCHAR(160)",
+        "pk": false
+      },
+      {
+        "name": "latitude",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "longitude",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "obs_date",
+        "type": "DATE",
+        "pk": false
+      },
+      {
+        "name": "tmax_c",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "tmin_c",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "tmean_c",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "rh_morning_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "rh_evening_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "rh_mean_pct",
+        "type": "FLOAT",
+        "pk": false
+      },
+      {
+        "name": "is_gridded",
+        "type": "BOOLEAN",
+        "pk": false
+      },
+      {
+        "name": "provenance_label",
+        "type": "VARCHAR(40)",
+        "pk": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(180)",
+        "pk": false
+      }
+    ]
+  }
+}

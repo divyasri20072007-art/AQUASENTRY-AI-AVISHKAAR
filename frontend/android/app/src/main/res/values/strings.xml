@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AquaSentry AI</string>
+    <string name="title_activity_main">AquaSentry AI</string>
+    <string name="package_name">in.gov.ap.aquasentry</string>
+    <string name="custom_url_scheme">in.gov.ap.aquasentry</string>
+</resources>

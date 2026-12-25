@@ -1,0 +1,70 @@
+{
+  "trained_at": "2026-12-24T09:20:20.017392+00:00",
+  "samples_used": 593,
+  "districts_covered": 26,
+  "class_distribution": {
+    "shallow_lt8m": 534,
+    "watch_8_15m": 37,
+    "high_risk_ge15m": 22
+  },
+  "depth_regressor_cv5": {
+    "algorithm": "RandomForestRegressor (200 trees, max_depth=8)",
+    "target": "CGWB Jan 2026 water_level_mbgl (m bgl)",
+    "mae_m": 2.823,
+    "r2": 0.139
+  },
+  "risk_classifier_cv5": {
+    "algorithm": "RandomForestClassifier (balanced, 200 trees, max_depth=7)",
+    "target": "Elevated depth risk (>=8 m bgl vs <8 m bgl)",
+    "accuracy": 0.836,
+    "f1_weighted": 0.844,
+    "f1_positive": 0.26
+  },
+  "top_features": [
+    {
+      "feature": "latitude",
+      "importance": 0.4786
+    },
+    {
+      "feature": "longitude",
+      "importance": 0.3637
+    },
+    {
+      "feature": "sand_pct",
+      "importance": 0.0333
+    },
+    {
+      "feature": "rh_30d_avg",
+      "importance": 0.0268
+    },
+    {
+      "feature": "ndvi_mean",
+      "importance": 0.0201
+    },
+    {
+      "feature": "sm_30cm_pct",
+      "importance": 0.0097
+    },
+    {
+      "feature": "awc_derived",
+      "importance": 0.0085
+    },
+    {
+      "feature": "soil_nitrogen_g_kg",
+      "importance": 0.0082
+    },
+    {
+      "feature": "rain_30d_mm",
+      "importance": 0.0082
+    },
+    {
+      "feature": "tmax_30d_avg",
+      "importance": 0.0068
+    }
+  ],
+  "scientific_limitations": [
+    "Trained on a single-season official CGWB snapshot (Jan 2026, n=593 wells) joined to district-scale predictors; NOT a multi-year borewell-level time-series forecast.",
+    "Predicts spatial groundwater depth tendency and watch/risk screening only \u2014 always verify with local field piezometer / pump tests before drilling.",
+    "Outputs are strictly labeled 'Model estimate'."
+  ]
+}

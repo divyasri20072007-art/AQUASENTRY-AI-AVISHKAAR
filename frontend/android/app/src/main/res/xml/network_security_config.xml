@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        Development / LAN testing config: permits HTTP for emulator (10.0.2.2) and local Wi-Fi backend IP.
+        For Google Play / production release, change cleartextTrafficPermitted="false" so ONLY HTTPS is allowed.
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

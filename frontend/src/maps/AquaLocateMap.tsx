@@ -37,23 +37,26 @@ interface AquaLocateMapProps {
   locationName?: string;
 }
 
-// Controller to smoothly fly to center
+// Controller to smoothly fly to center only when numeric coordinates actually change
 const MapViewController: React.FC<{ center: [number, number]; zoom: number }> = ({ center, zoom }) => {
   const map = useMap();
+  const lat = center[0];
+  const lon = center[1];
   React.useEffect(() => {
-    map.flyTo(center, zoom, { duration: 1.2 });
-  }, [center, zoom, map]);
+    if (Number.isFinite(lat) && Number.isFinite(lon)) {
+      map.flyTo([lat, lon], zoom, { duration: 0.9 });
+    }
+  }, [lat, lon, zoom, map]);
   return null;
 };
 
-// Map click listener for pinning location
-const MapClickHandler: React.FC<{ pinningMode: boolean; onPinLocation?: (lat: number, lon: number) => void }> = ({
-  pinningMode,
+// Map click listener — clicking anywhere on the map selects that location and builds its grid
+const MapClickHandler: React.FC<{ onPinLocation?: (lat: number, lon: number) => void }> = ({
   onPinLocation,
 }) => {
   useMapEvents({
     click(e) {
-      if (pinningMode && onPinLocation) {
+      if (onPinLocation) {
         onPinLocation(Number(e.latlng.lat.toFixed(6)), Number(e.latlng.lng.toFixed(6)));
       }
     },
@@ -129,7 +132,7 @@ export const AquaLocateMap: React.FC<AquaLocateMapProps> = ({
         <div className="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-white/90 dark:bg-[#071827]/90 backdrop-blur-md border border-slate-200/80 dark:border-cyan-900/50 shadow-lg text-xs font-bold text-slate-800 dark:text-[#F1F7FC]">
           <Target className="h-3.5 w-3.5 text-[#00C8E8] animate-spin-slow" />
           <span>
-            {pinningMode ? 'Click on map to pin location' : `${locationName} · ${areaKm} km² Survey`}
+            {pinningMode ? 'Tap any place on map' : `${locationName} · Interactive Grid`}
           </span>
           {geojsonGrid && (
             <span className="px-2 py-0.5 rounded-full bg-cyan-500/20 text-[#00C8E8] text-[10px] font-extrabold border border-cyan-400/30">
@@ -174,11 +177,11 @@ export const AquaLocateMap: React.FC<AquaLocateMapProps> = ({
       <MapContainer
         center={center}
         zoom={defaultZoom}
-        className={`w-full ${heightClass} z-0 cursor-${pinningMode ? 'crosshair' : 'default'}`}
+        className={`w-full ${heightClass} z-0 cursor-crosshair`}
         scrollWheelZoom={true}
       >
         <MapViewController center={center} zoom={defaultZoom} />
-        <MapClickHandler pinningMode={pinningMode} onPinLocation={onPinLocation} />
+        <MapClickHandler onPinLocation={onPinLocation} />
 
         {/* Base TileLayer with Dark Oceanic CSS filter */}
         <TileLayer
@@ -228,13 +231,31 @@ export const AquaLocateMap: React.FC<AquaLocateMapProps> = ({
                   weight: isSelected ? 2.5 : 0.6,
                 }}
                 eventHandlers={{
-                  click: () => {
+                  click: (ev) => {
+                    L.DomEvent.stopPropagation(ev);
                     if (onSelectCell) {
                       onSelectCell(props);
                     }
                   },
                 }}
               >
+                <Popup className="custom-leaflet-popup">
+                  <div className="p-1.5 space-y-1 text-xs font-sans text-slate-900 min-w-[200px]">
+                    <p className="font-extrabold flex items-center gap-1.5" style={{ color: props.color }}>
+                      <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: props.color }} />
+                      Zone #{props.cell_id}: {props.category}
+                    </p>
+                    <p className="text-[11px] font-bold text-slate-800">Potential Score: {props.gwpi_score}/100</p>
+                    <p className="text-[10px] text-slate-600 leading-snug">{props.explanation}</p>
+                    <div className="grid grid-cols-2 gap-1 text-[10px] pt-1 border-t border-slate-200">
+                      <span><strong>Elev:</strong> {props.elevation_m} m</span>
+                      <span><strong>Slope:</strong> {props.slope_degrees}°</span>
+                      <span><strong>Drainage:</strong> {props.drainage_proximity_m} m</span>
+                      <span><strong>Soil:</strong> {props.soil_type}</span>
+                    </div>
+                    <p className="text-[10px] text-slate-500"><strong>Geology:</strong> {props.geological_sublayer}</p>
+                  </div>
+                </Popup>
                 <LeafletTooltip direction="top" offset={[0, -10]} opacity={0.95}>
                   <div className="text-xs font-sans text-slate-900 p-1">
                     <p className="font-extrabold flex items-center gap-1.5" style={{ color: props.color }}>
@@ -244,7 +265,7 @@ export const AquaLocateMap: React.FC<AquaLocateMapProps> = ({
                     <p className="text-[10px] text-slate-600 mt-0.5">
                       Elev: {props.elevation_m}m · Slope: {props.slope_degrees}° · {props.geological_sublayer}
                     </p>
-                    <p className="text-[9px] text-[#00C8E8] font-bold mt-1">Click to inspect zone factors</p>
+                    <p className="text-[9px] text-[#00C8E8] font-bold mt-1">Click to inspect grid structure</p>
                   </div>
                 </LeafletTooltip>
               </Polygon>
@@ -259,7 +280,7 @@ export const AquaLocateMap: React.FC<AquaLocateMapProps> = ({
               <p className="text-[11px] text-slate-600">
                 Coordinates: {center[0].toFixed(4)}°N, {center[1].toFixed(4)}°E
               </p>
-              <p className="text-[10px] text-sky-600 font-bold">Surveyed Center / Photograph Location</p>
+              <p className="text-[10px] text-sky-600 font-bold">Selected Map Location</p>
             </div>
           </Popup>
         </Marker>

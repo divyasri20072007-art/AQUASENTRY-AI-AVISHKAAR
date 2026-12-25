@@ -164,7 +164,7 @@ export const GroundwaterPage: React.FC = () => {
             </p>
             <p className="text-slate-600 dark:text-[#A7BACB] leading-relaxed">{gw.message}</p>
             <div className="flex flex-wrap gap-4 pt-1">
-              {gw.official_portals.map((p) => (
+              {(gw.official_portals || []).map((p) => (
                 <a
                   key={p.url}
                   href={p.url}

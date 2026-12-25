@@ -1,276 +1,209 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Link, Navigate } from 'react-router-dom';
 import {
   ArrowRight,
-  Camera,
-  CheckCircle2,
-  CloudRain,
   Droplets,
-  Play,
+  Languages,
+  Lock,
+  Moon,
   ShieldCheck,
-  Sparkles,
+  Sprout,
+  Sun,
+  Users,
   Waves,
-  Wrench,
 } from 'lucide-react';
-import { useVillage } from '../hooks/useVillageContext';
-import { WATER_IMAGES } from '../constants/waterImages';
-import { FloatingCard } from '../components/animations/FloatingCard';
-import { FloatingText } from '../components/animations/FloatingText';
-import { GlowButton } from '../components/animations/GlowButton';
-import { EcosystemFlowVisual } from '../components/visuals/EcosystemFlowVisual';
+import { usePortal } from '../hooks/usePortalContext';
+import { useTheme } from '../hooks/useThemeContext';
+import { WaterDropLogo } from '../components/WaterDropLogo';
+import { WaterLoader } from '../components/WaterLoader';
 
 export const LandingPage: React.FC = () => {
-  const { loadScenario } = useVillage();
-  const navigate = useNavigate();
-  const [busy, setBusy] = useState<string | null>(null);
+  const { authUser, authChecking, isOfficer, language, setLanguage, sessionNotice } = usePortal();
+  const { isDark, toggleTheme } = useTheme();
 
-  const launchDemo = async (scenario: 'normal_sufficient' | 'reduced_rainfall_high_demand') => {
-    setBusy(scenario);
-    try {
-      await loadScenario(scenario);
-      navigate('/dashboard');
-    } finally {
-      setBusy(null);
-    }
-  };
+  if (authChecking) {
+    return <WaterLoader fullScreen label="Loading AquaSentry AI..." />;
+  }
+
+  if (authUser) {
+    return <Navigate to={isOfficer ? '/officer/dashboard' : '/citizen/dashboard'} replace />;
+  }
+
+  const isTe = language === 'te';
 
   return (
-    <div className="space-y-10 pb-12">
-      {/* Hero Section with Floating Water Imagery & Dark Translucent Glassmorphism */}
-      <section className="relative overflow-hidden rounded-3xl border border-cyan-900/40 shadow-2xl transition-all duration-300 hover:border-cyan-400/50">
-        {/* Background Image with Parallax Float */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={WATER_IMAGES.heroStream}
-            alt="Pristine flowing water"
-            className="w-full h-full object-cover object-center filter saturate-125 animate-image-float"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071827]/95 via-[#091F35]/90 to-[#0A2239]/80 backdrop-blur-[2px]" />
-          <div className="absolute inset-0 bg-radial-at-t from-cyan-500/10 via-transparent to-transparent" />
-        </div>
+    <div className="relative min-h-screen w-full overflow-hidden flex flex-col text-white">
+      {/* Full-bleed user water splash imagery + 3D canvas waves */}
+      <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none">
+        <img
+          src="/images/user-water-bg.jpg"
+          alt=""
+          className="w-full h-full object-cover object-[50%_58%] opacity-100"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#030f1d]/55 via-[#05213a]/38 to-[#043646]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#03101e]/72 via-transparent to-[#03101e]/35" />
+      </div>
 
-        {/* Hero Content with Floating Typography */}
-        <div className="relative z-10 p-6 sm:p-10 lg:p-14 max-w-3xl space-y-5 text-white">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/20 text-[#00C8E8] text-xs font-extrabold border border-cyan-400/40 backdrop-blur-md animate-badge-bob">
-            <ShieldCheck className="h-4 w-4" />
-            <span>Pilot Region: Srikakulam District, Andhra Pradesh</span>
-          </div>
-
-          <FloatingText as="h1" gradient="cyan-teal" className="text-3xl sm:text-5xl font-extrabold leading-[1.15]">
-            Observe. Predict. <br className="hidden sm:inline" />
-            Explain. Prevent.
-          </FloatingText>
-
-          <p className="text-slate-200 dark:text-[#A7BACB] text-sm sm:text-base leading-relaxed font-normal">
-            A next-generation rural water-intelligence platform that combines computer vision for tanks &amp; wells (
-            <strong className="text-[#00C8E8]">AquaVision</strong>) with independent hydro-meteorological
-            water-balance forecasting (<strong className="text-[#18D6C0]">AquaPredict</strong>). Built with strict
-            scientific honesty for Gram Panchayats and rural engineers.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link to="/dashboard">
-              <GlowButton variant="primary" size="lg" icon={<ArrowRight className="h-4 w-4" />}>
-                Open Live Dashboard
-              </GlowButton>
-            </Link>
-
-            <Link to="/vision">
-              <GlowButton variant="secondary" size="lg" icon={<Camera className="h-4 w-4 text-[#00C8E8]" />}>
-                Try AquaVision (Photo)
-              </GlowButton>
-            </Link>
-
-            <Link to="/predict">
-              <GlowButton variant="secondary" size="lg" icon={<CloudRain className="h-4 w-4 text-[#18D6C0]" />}>
-                Try AquaPredict (Data)
-              </GlowButton>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* The Four Core Pillars with Independent Floating Cards */}
-      <section className="space-y-4">
-        <div>
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-[#00C8E8]">
-            Modular Architecture
+      {/* Minimal Top Bar */}
+      <header className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <WaterDropLogo size="sm" animated />
+          <span className="font-extrabold text-sm tracking-tight text-white/95">
+            AquaSentry <span className="text-[#00C8E8]">AI</span>
           </span>
-          <FloatingText as="h2" gradient="cyan-teal" className="text-xl sm:text-2xl font-bold">
-            Four Pillars of Rural Water Intelligence
-          </FloatingText>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Card 1: AquaVision (Float 1) */}
-          <FloatingCard variant="float-1" tilt={true} className="p-6 space-y-3 relative overflow-hidden group">
-            <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-sky-500/20 to-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-[#00C8E8] transition-transform duration-300 group-hover:scale-110">
-              <Camera className="h-6 w-6" />
-            </div>
-            <h3 className="font-bold text-base text-slate-900 dark:text-[#F1F7FC] group-hover:text-[#00C8E8] transition-colors">
-              1. AquaVision
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-[#A7BACB] leading-relaxed">
-              Accepts water tank and open-well photos. Analyzes visible water regions via transparent OpenCV HSV/texture
-              without claiming underground aquifer depths.
-            </p>
-            <Link
-              to="/vision"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 dark:text-[#00C8E8] pt-1 hover:underline"
+        <div className="flex items-center gap-2">
+          <div
+            className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#071f35]/80 border border-cyan-400/30 backdrop-blur-md"
+            role="group"
+            aria-label="Choose language"
+          >
+            <Languages className="h-3.5 w-3.5 text-cyan-300 ml-1.5 mr-0.5" />
+            <button
+              type="button"
+              onClick={() => setLanguage('en')}
+              className={`px-2.5 py-1 rounded-xl text-[11px] font-bold cursor-pointer transition-all ${
+                !isTe ? 'bg-cyan-400 text-slate-950' : 'text-slate-200 hover:bg-white/10'
+              }`}
             >
-              Explore Vision <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </FloatingCard>
-
-          {/* Card 2: AquaPredict (Float 2) */}
-          <FloatingCard variant="float-2" tilt={true} className="p-6 space-y-3 relative overflow-hidden group">
-            <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-teal-500/20 border border-teal-500/30 flex items-center justify-center text-[#18D6C0] transition-transform duration-300 group-hover:scale-110">
-              <CloudRain className="h-6 w-6" />
-            </div>
-            <h3 className="font-bold text-base text-slate-900 dark:text-[#F1F7FC] group-hover:text-[#18D6C0] transition-colors">
-              2. AquaPredict
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-[#A7BACB] leading-relaxed">
-              Calculates daily supply-demand deficits and storage depletion using live Open-Meteo weather and dated
-              groundwater (m bgl) without requiring photos.
-            </p>
-            <Link
-              to="/predict"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 dark:text-[#18D6C0] pt-1 hover:underline"
+              English
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('te')}
+              className={`px-2.5 py-1 rounded-xl text-[11px] font-bold cursor-pointer transition-all ${
+                isTe ? 'bg-cyan-400 text-slate-950' : 'text-slate-200 hover:bg-white/10'
+              }`}
             >
-              Run Prediction <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </FloatingCard>
-
-          {/* Card 3: AquaExplain (Float 3) */}
-          <FloatingCard variant="float-3" tilt={true} className="p-6 space-y-3 relative overflow-hidden group">
-            <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 transition-transform duration-300 group-hover:scale-110">
-              <Sparkles className="h-6 w-6 text-[#00C8E8]" />
-            </div>
-            <h3 className="font-bold text-base text-slate-900 dark:text-[#F1F7FC] group-hover:text-indigo-400 transition-colors">
-              3. AquaExplain
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-[#A7BACB] leading-relaxed">
-              Corroborates image and predictive streams side-by-side without blending incompatible units into a
-              meaningless single number.
-            </p>
-            <Link
-              to="/intelligence"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 pt-1 hover:underline"
-            >
-              View Explainability <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </FloatingCard>
-
-          {/* Card 4: AquaAction (Float 4) */}
-          <FloatingCard variant="float-4" tilt={true} className="p-6 space-y-3 relative overflow-hidden group">
-            <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-teal-500/20 to-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 transition-transform duration-300 group-hover:scale-110">
-              <Wrench className="h-6 w-6" />
-            </div>
-            <h3 className="font-bold text-base text-slate-900 dark:text-[#F1F7FC] group-hover:text-emerald-400 transition-colors">
-              4. AquaAction
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-[#A7BACB] leading-relaxed">
-              Ranks leakage fixes, valve scheduling, check-dam desilting, and emergency supply by ROI within the
-              village's available funding budget.
-            </p>
-            <Link
-              to="/actions"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 pt-1 hover:underline"
-            >
-              Plan Actions <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </FloatingCard>
+              తెలుగు
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="p-2 rounded-2xl bg-[#071f35]/80 border border-cyan-400/30 text-cyan-300 hover:bg-white/10 backdrop-blur-md cursor-pointer"
+          >
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
         </div>
-      </section>
+      </header>
 
-      {/* Living Rural Watershed Ecosystem Interactive Visual */}
-      <section>
-        <EcosystemFlowVisual />
-      </section>
-
-      {/* Demonstration Scenarios & Technical Guarantees */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Hackathon Scenarios (Float 1) */}
-        <FloatingCard variant="float-1" tilt={true} className="p-6 sm:p-8 space-y-4">
-          <div className="flex items-center gap-2.5">
-            <Droplets className="h-5 w-5 text-[#00C8E8] animate-pulse" />
-            <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-[#F1F7FC]">
-              Hackathon Demonstration Scenarios
-            </h3>
+      {/* Center Welcome & Role Selection */}
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-8 py-12 max-w-5xl mx-auto w-full text-center page-transition">
+        {sessionNotice && (
+          <div className="mb-6 max-w-lg w-full rounded-2xl px-4 py-3 bg-amber-500/20 border border-amber-400/50 text-amber-100 text-xs font-semibold backdrop-blur-md">
+            {sessionNotice}
           </div>
-          <p className="text-xs text-slate-600 dark:text-[#A7BACB] leading-relaxed">
-            Real Srikakulam villages start without invented measurements. You can load an explicitly labeled simulated
-            dataset below to showcase all features under safe or stressed conditions:
-          </p>
+        )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <button
-              onClick={() => launchDemo('normal_sufficient')}
-              disabled={busy !== null}
-              className="p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-left transition-all duration-300 cursor-pointer disabled:opacity-50 space-y-1.5 group hover:scale-[1.02] active:scale-95"
-            >
+        <div className="mb-5">
+          <WaterDropLogo size="xl" animated />
+        </div>
+
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-400/15 border border-cyan-300/35 text-cyan-200 text-[11px] font-bold uppercase tracking-wider backdrop-blur-md mb-4">
+          <Waves className="h-3.5 w-3.5 text-cyan-300" />
+          <span>{isTe ? 'ఆంధ్రప్రదేశ్ జల మేధస్సు వేదిక' : 'Andhra Pradesh Water Intelligence Platform'}</span>
+        </div>
+
+        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] bg-gradient-to-r from-white via-cyan-200 to-teal-200 bg-clip-text text-transparent animate-gradient-text drop-shadow-sm">
+          AquaSentry AI
+        </h1>
+
+        <p className="mt-3 text-sm sm:text-lg font-bold tracking-widest uppercase text-cyan-300/95">
+          {isTe
+            ? 'అంచనా · వివరణ · నివారణ · స్థిరత్వం'
+            : 'Predict · Explain · Prevent · Sustain'}
+        </p>
+
+        <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-200/95 leading-relaxed">
+          {isTe
+            ? 'ఆంధ్రప్రదేశ్ గ్రామాల కోసం సమీకృత నీటి మేధస్సు మరియు స్థిరమైన వ్యవసాయ వేదిక.'
+            : 'Integrated Village Water Intelligence and Sustainable Agriculture Platform.'}
+        </p>
+
+        {/* Two Login Choices */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 w-full max-w-3xl text-left">
+          {/* Citizen Login Card */}
+          <Link
+            to="/login/citizen"
+            className="group relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-[#061e33]/75 hover:bg-[#082945]/85 border border-cyan-400/30 hover:border-cyan-300/80 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between gap-5 shimmer-sweep"
+          >
+            <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                  Scenario A (Simulated)
+                <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-cyan-400/25 to-teal-400/25 border border-cyan-300/40 flex items-center justify-center text-cyan-300 group-hover:scale-105 transition-transform">
+                  <Users className="h-6 w-6" />
+                </div>
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-400/15 text-emerald-200 border border-emerald-400/30">
+                  {isTe ? 'పౌరులు & రైతులు' : 'Citizens & Farmers'}
                 </span>
-                <Play className="h-3 w-3 text-emerald-500 group-hover:translate-x-0.5 transition-transform" />
               </div>
-              <p className="text-xs font-bold text-slate-900 dark:text-[#F1F7FC]">
-                Normal Rain &amp; Sufficient Supply
+              <h2 className="text-xl font-extrabold text-white group-hover:text-cyan-200 transition-colors">
+                {isTe ? 'పౌర లాగిన్' : 'Citizen Login'}
+              </h2>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                {isTe
+                  ? 'మీ గ్రామ నీటి స్థితి, అనువైన పంటల సలహాలు, భూగర్భ జలాలు, ఫిర్యాదుల నమోదు మరియు తెలుగు సహాయకుడు.'
+                  : 'Access village water overview, smart crop guidance, groundwater summary, complaints tracking, and Telugu assistant.'}
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-[#A7BACB]">
-                {busy === 'normal_sufficient' ? 'Loading scenario...' : 'Healthy 80% storage & 3.85 m bgl table'}
-              </p>
-            </button>
+              <div className="flex flex-wrap gap-2 pt-1 text-[10px] font-semibold text-cyan-200/90">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10">
+                  <Sprout className="h-3 w-3 text-emerald-300" /> AquaAgri
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10">
+                  <Droplets className="h-3 w-3 text-cyan-300" /> {isTe ? 'నీటి వివరాలు' : 'Water Summary'}
+                </span>
+              </div>
+            </div>
+            <div className="inline-flex items-center justify-between w-full pt-3 border-t border-white/10 text-xs font-extrabold text-cyan-300">
+              <span>{isTe ? 'పౌర పోర్టల్‌లో ప్రవేశించండి' : 'Continue to Citizen Login'}</span>
+              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
 
-            <button
-              onClick={() => launchDemo('reduced_rainfall_high_demand')}
-              disabled={busy !== null}
-              className="p-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-left transition-all duration-300 cursor-pointer disabled:opacity-50 space-y-1.5 group hover:scale-[1.02] active:scale-95"
-            >
+          {/* Officer Login Card */}
+          <Link
+            to="/login/officer"
+            className="group relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-[#06182c]/80 hover:bg-[#082442]/90 border border-sky-400/35 hover:border-sky-300/85 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between gap-5 shimmer-sweep"
+          >
+            <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                  Scenario B (Simulated)
+                <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-sky-500/30 to-indigo-500/25 border border-sky-300/45 flex items-center justify-center text-sky-300 group-hover:scale-105 transition-transform">
+                  <ShieldCheck className="h-6 w-6" />
+                </div>
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-400/15 text-sky-200 border border-sky-400/35">
+                  <Lock className="h-3 w-3" /> {isTe ? 'అధికారులకు మాత్రమే' : 'Authorised Only'}
                 </span>
-                <Play className="h-3 w-3 text-amber-500 group-hover:translate-x-0.5 transition-transform" />
               </div>
-              <p className="text-xs font-bold text-slate-900 dark:text-[#F1F7FC]">
-                Reduced Rain &amp; High Demand
+              <h2 className="text-xl font-extrabold text-white group-hover:text-sky-200 transition-colors">
+                {isTe ? 'అధికారి లాగిన్' : 'Officer Login'}
+              </h2>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                {isTe
+                  ? 'ఆక్వావాటర్, ఆక్వాగ్రౌండ్, ఆక్వాఅగ్రి విశ్లేషణలు, ఫిర్యాదుల నిర్వహణ మరియు డేటా సింక్రొనైజేషన్.'
+                  : 'Secure access to AquaWater, AquaGround, AquaAgri analytics, complaint escalation, data sync, and administration.'}
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-[#A7BACB]">
-                {busy === 'reduced_rainfall_high_demand'
-                  ? 'Loading scenario...'
-                  : '36k L/d deficit & 9.8 m bgl critical drop'}
-              </p>
-            </button>
-          </div>
-        </FloatingCard>
+              <div className="flex flex-wrap gap-2 pt-1 text-[10px] font-semibold text-sky-200/90">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10">
+                  <ShieldCheck className="h-3 w-3 text-sky-300" /> {isTe ? 'సర్వర్ ధృవీకరణ' : 'Role-Verified'}
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10">
+                  <Waves className="h-3 w-3 text-teal-300" /> 26 AP Districts
+                </span>
+              </div>
+            </div>
+            <div className="inline-flex items-center justify-between w-full pt-3 border-t border-white/10 text-xs font-extrabold text-sky-300">
+              <span>{isTe ? 'అధికారి లాగిన్ తెరవండి' : 'Continue to Officer Login'}</span>
+              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+        </div>
+      </main>
 
-        {/* Scientific Honesty Guarantees (Float 2) */}
-        <FloatingCard variant="float-2" tilt={true} className="p-6 sm:p-8 space-y-4">
-          <div className="flex items-center gap-2.5">
-            <Waves className="h-5 w-5 text-[#18D6C0] animate-pulse" />
-            <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-[#F1F7FC]">
-              Scientific Honesty Guarantees
-            </h3>
-          </div>
-          <ul className="space-y-2.5 text-xs text-slate-600 dark:text-[#A7BACB]">
-            {[
-              'Real Open-Meteo weather API with 16-day forecast horizon strictly respected.',
-              'No fake groundwater data: missing official readings remain explicitly unobserved.',
-              'Open-well photographs are never claimed to measure underground aquifers.',
-              'Tank volume estimates require verified geometry, dimensions, and calibration.',
-              'Heuristic 0–100 water-stress score is fully documented and never disguised as validated ML probability.',
-            ].map((rule, idx) => (
-              <li key={idx} className="flex items-start gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#00C8E8] shrink-0 mt-0.5" />
-                <span className="leading-relaxed">{rule}</span>
-              </li>
-            ))}
-          </ul>
-        </FloatingCard>
-      </section>
+      <footer className="relative z-10 pb-6 px-5 text-center text-[11px] text-slate-300/75">
+        AquaSentry AI · Government Water Intelligence Platform · Andhra Pradesh
+      </footer>
     </div>
   );
 };

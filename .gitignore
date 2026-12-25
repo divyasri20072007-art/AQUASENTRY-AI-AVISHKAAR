@@ -62,3 +62,18 @@ backend/uploads/*
 *.swo
 .DS_Store
 Thumbs.db
+
+# Raw large geospatial datasets (>1.4 GB exceeds GitHub 100 MB per-file limit)
+# Processed data lives in backend/aquasentry.db; keep lightweight catalog JSON only.
+data/datasets_01_30/*
+!data/datasets_01_30/datasets_01_30_catalog.json
+
+# Android local build artifacts & signing secrets
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
+frontend/android/keystore.properties
+frontend/android/capacitor-cordova-android-plugins/build/
+*.jks
+*.keystore

@@ -4,12 +4,24 @@ from contextlib import asynccontextmanager
 import logging
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
 from app.api.routes import router as api_router
+from app.api.portal.auth import router as auth_router
+from app.api.portal.complaints import router as complaints_router
+from app.api.portal.datasets import router as datasets_router
+from app.api.portal.modules import router as modules_router
+from app.api.v2.boundaries import router as v2_boundaries_router
+from app.api.v2.aquawater import router as v2_aquawater_router
+from app.api.v2.aquaground import router as v2_aquaground_router
+from app.api.v2.aquaagri import router as v2_aquaagri_router
+from app.api.v2.registry import router as v2_registry_router
+from app.api.v3.ai import router as v3_ai_router
+from app.services.phase3.scheduler_service import start_scheduler, stop_scheduler
+from app.services.phase3.ws_manager import ws_manager
 from app.config import get_settings
 from app.database.session import SessionLocal, init_db
 from app.services.seed_service import seed_initial_pilot_data
@@ -32,8 +44,10 @@ async def lifespan(_app: FastAPI):
         seed_initial_pilot_data(db)
     finally:
         db.close()
+    start_scheduler()
     logger.info("AquaSentry AI initialized (env=%s)", settings.app_env)
     yield
+    stop_scheduler()
 
 
 app = FastAPI(
@@ -59,6 +73,29 @@ upload_path.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=str(upload_path)), name="uploads")
 
 app.include_router(api_router)
+app.include_router(auth_router)
+app.include_router(complaints_router)
+app.include_router(datasets_router)
+app.include_router(modules_router)
+app.include_router(v2_boundaries_router)
+app.include_router(v2_aquawater_router)
+app.include_router(v2_aquaground_router)
+app.include_router(v2_aquaagri_router)
+app.include_router(v2_registry_router)
+app.include_router(v3_ai_router)
+
+
+@app.websocket("/ws/sync")
+async def websocket_sync_events(websocket: WebSocket):
+    """Broadcast real synchronization & complaint escalation events to dashboards."""
+    await ws_manager.connect(websocket)
+    try:
+        while True:
+            await websocket.receive_text()
+    except WebSocketDisconnect:
+        ws_manager.disconnect(websocket)
+    except Exception:
+        ws_manager.disconnect(websocket)
 
 # Mount Frontend static files for full monolithic Render / Docker deployment
 frontend_dist = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
